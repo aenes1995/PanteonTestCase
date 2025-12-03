@@ -14,6 +14,7 @@ namespace Scripts.ContextSystem
             [SerializeField] public Transform PlayerTransform;
             [SerializeField] public Animator PlayerAnimator;
             [SerializeField] public Joystick Joystick;
+            [Min(1)][SerializeField] public float MoveSpeed;
         }
         
         public ObjectContainer_Singleton Container_Singleton { get; }
@@ -35,7 +36,7 @@ namespace Scripts.ContextSystem
 
             PlayerInputReceiver_Joystick inputReceiver = new PlayerInputReceiver_Joystick(_globalParams.Joystick);
             MovementController movementController = new MovementController(_globalParams.PlayerTransform,
-                _globalParams.PlayerAnimator, inputReceiver);
+                _globalParams.PlayerAnimator, inputReceiver, _globalParams.MoveSpeed);
         }
     }
 }

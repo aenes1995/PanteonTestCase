@@ -8,13 +8,14 @@ public class MovementController : ContextScript
     private Animator _animator;
     private IPlayerInputReceiver _inputReceiver;
 
-    private float _moveSpeed = 5;
+    private float _moveSpeed;
 
-    public MovementController(Transform playerTransform, Animator animator, IPlayerInputReceiver inputReceiver) : base(true)
+    public MovementController(Transform playerTransform, Animator animator, IPlayerInputReceiver inputReceiver, float moveSpeed) : base(true)
     {
         _playerTransform = playerTransform;
         _animator = animator;
         _inputReceiver = inputReceiver;
+        _moveSpeed = moveSpeed;
     }
 
     public override void Update()
