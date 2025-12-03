@@ -834,39 +834,7 @@ MonoBehaviour:
   _startPoint: {fileID: 1935869727}
   _animator: {fileID: 0}
   _itemMoveDuration: 0.2
-  _jumpCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: -12.537793
-      outSlope: -12.537793
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.1552333
-    - serializedVersion: 3
-      time: 0.41873202
-      value: 0.22843939
-      inSlope: 2.9987848
-      outSlope: 2.9987848
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 1.0007896
-      inSlope: -0.044059955
-      outSlope: -0.044059955
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.14965504
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _jumpAmount: 2
 --- !u!114 &448815787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1407,30 +1375,7 @@ MonoBehaviour:
   _startPoint: {fileID: 916765087}
   _animator: {fileID: 0}
   _itemMoveDuration: 0.2
-  _jumpCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _jumpAmount: 2
 --- !u!4 &813136217
 Transform:
   m_ObjectHideFlags: 0
@@ -2239,39 +2184,7 @@ MonoBehaviour:
   _startPoint: {fileID: 1944427691}
   _animator: {fileID: 1153931110}
   _itemMoveDuration: 0.2
-  _jumpCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 4.108786
-      outSlope: 4.108786
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.0475052
-    - serializedVersion: 3
-      time: 0.5006215
-      value: 2.0092294
-      inSlope: 0.12731801
-      outSlope: 0.12731801
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.09699695
-    - serializedVersion: 3
-      time: 1
-      value: 1.0007896
-      inSlope: -0.044059955
-      outSlope: -0.044059955
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.14965504
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _jumpAmount: 2
 --- !u!114 &1153931116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2800,30 +2713,7 @@ MonoBehaviour:
   _startPoint: {fileID: 140726743}
   _animator: {fileID: 0}
   _itemMoveDuration: 0.2
-  _jumpCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _jumpAmount: 2
 --- !u!114 &1695103513
 MonoBehaviour:
   m_ObjectHideFlags: 0
