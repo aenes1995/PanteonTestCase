@@ -19,7 +19,7 @@ namespace Scripts.Stackable
         [SerializeField] private Animator _animator;
 
         [SerializeField] private float _itemMoveDuration = 0.2f;
-        [SerializeField] private AnimationCurve _jumpCurve;
+        [SerializeField] private float _jumpAmount = 2;
         
         public bool IsFull => _stackableItems.Count >= Capacity;
         public bool IsEmpty => _stackableItems.Count == 0;
@@ -49,7 +49,8 @@ namespace Scripts.Stackable
             _sequence.Append(item.transform.DOLocalRotate(Vector3.zero, _itemMoveDuration));
             _sequence.Join(item.transform.DOLocalMoveX(targetPos.x, _itemMoveDuration).SetEase(Ease.InOutSine));
             _sequence.Join(item.transform.DOLocalMoveZ(targetPos.z, _itemMoveDuration).SetEase(Ease.InOutSine));
-            _sequence.Join(item.transform.DOLocalMoveY(targetPos.y, _itemMoveDuration).SetEase(_jumpCurve));
+            _sequence.Join(item.transform.DOLocalMoveY(targetPos.y + _jumpAmount, _itemMoveDuration / 2).SetEase(Ease.OutSine));
+            _sequence.Append(item.transform.DOLocalMoveY(targetPos.y, _itemMoveDuration / 2).SetEase(Ease.InSine));
             
             _sequence.OnComplete(() =>
             {
