@@ -1,5 +1,6 @@
 using System;
 using Scripts.NPC;
+using Scripts.NPC.Customer;
 using Scripts.ObjectContainerSystem;
 using Scripts.Player;
 
@@ -11,20 +12,17 @@ namespace Scripts.ContextSystem
         public class GlobalParams
         {
             public PlayerInstaller.GlobalParams PlayerParams;
-            public CustomerInstaller.GlobalParams CustomerParams;
+            public CustomerSystemInstaller.GlobalParams CustomerParams;
         }
-        
-        public ObjectContainer_Singleton Container_Singleton { get; }
-        public ObjectContainer_InstanceID Container_InstanceID { get; }
+
+        public static ObjectContainer_Singleton Container_Singleton { get; } = new();
+        public static ObjectContainer_InstanceID Container_InstanceID { get; } = new();
         
         private GlobalParams _globalParams;
         
         public Context(GlobalParams globalParams)
         {
             _globalParams = globalParams;
-
-            Container_Singleton = new();
-            Container_InstanceID = new();
         }
 
         public void InitializeContext()
