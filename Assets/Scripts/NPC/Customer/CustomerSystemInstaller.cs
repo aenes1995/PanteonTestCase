@@ -16,6 +16,8 @@ namespace Scripts.NPC.Customer
             public WaitingLineComponents_Checkout WaitingLineComponents_Checkout;
             
             public Transform SpawnPoint;
+
+            public PathCreator StairsPath;
         }
 
         public CustomerSystemInstaller(GlobalParams globalParams)
@@ -36,7 +38,7 @@ namespace Scripts.NPC.Customer
             
 
             CustomerSpawner customerSpawner = new CustomerSpawner(globalParams.CustomerPrefabRef,
-                globalParams.LuggagePrefabRef, globalParams.SpawnPoint, waitingLineLuggage);
+                globalParams.LuggagePrefabRef, globalParams.SpawnPoint, waitingLineLuggage, globalParams.StairsPath);
             
             customerSpawner.StartSpawn();
             

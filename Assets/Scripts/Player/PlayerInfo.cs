@@ -1,11 +1,11 @@
 using UnityEngine;
 
-namespace Scripts.NPC.Customer
+namespace Scripts.Player
 {
-    public class Customer
+    public class PlayerInfo
     {
         public int InstanceID => Instance.GetInstanceID();
         public GameObject Instance;
-        public CustomerComponents CustomerComponents;
+        public PlayerComponents PlayerComponents;
     }
 }

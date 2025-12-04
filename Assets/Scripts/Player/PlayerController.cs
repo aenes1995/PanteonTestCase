@@ -15,6 +15,7 @@ namespace Scripts.Player
         private AreaLinkDetector _areaLinkDetector;
 
         private bool _inLinkTransition;
+        private Sequence _sequence;
 
         public PlayerController(
             MovementController movement,
@@ -51,7 +52,10 @@ namespace Scripts.Player
         public override void Update()
         {
             if (_inLinkTransition)
+            {
+                _movement.Stop();
                 return;
+            }
 
             if (_areaLinkDetector.CurrentLink != null)
             {
@@ -65,19 +69,41 @@ namespace Scripts.Player
             _movement.Move(cameraRelativeInput);
         }
 
-        private void UseAreaLink(AreaLink link)
+        // TODO: ELIMINATE CODE DUPLICATION - AreaLinkHandler
+        private void UseAreaLink(AreaLink currentLink)
         {
             if (_inLinkTransition)
                 return;
 
             _inLinkTransition = true;
+            
+            _movement.Stop();
+            
+            _sequence?.Kill();
+            _sequence = DOTween.Sequence();
+            
+            Vector3 end = new Vector3(currentLink.End.position.x, 0, currentLink.End.position.z);
+            Vector3 start = new Vector3(currentLink.Start.position.x, 0, currentLink.Start.position.z);
 
-            _playerTransform.DOMove(link.End.position, 0.6f)
+            Vector3 dir = (end - start).normalized;
+            
+            var rotation = Quaternion.LookRotation(dir);
+            
+            _playerTransform.DOMove(currentLink.End.position, 1.5f)
                 .SetEase(Ease.Linear)
                 .OnComplete(() =>
                 {
                     _inLinkTransition = false;
                 });
+            
+            _sequence.Append(_playerTransform.DOMove(currentLink.End.position, 1.5f)
+                .SetEase(Ease.Linear)
+                .OnComplete(() =>
+                {
+                    _inLinkTransition = false;
+                }));
+
+            _sequence.Join(_playerTransform.DORotateQuaternion(rotation, 0.2f).SetEase(Ease.InOutSine));
         }
     }
 }

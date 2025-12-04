@@ -6,7 +6,7 @@ namespace Scripts.NPC.Customer
         {
         }
 
-        protected override void OnExitedHook()
+        protected override void OnExitedHook(int customerInstanceID)
         {
             // stack money on side of the area
         }

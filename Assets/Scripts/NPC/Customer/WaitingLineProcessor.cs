@@ -36,27 +36,17 @@ namespace Scripts.NPC.Customer
 
         private void OnTriggerEnterHook(Collider obj)
         {
-            var rootTransformProvider = obj.GetComponent<RootTransformProvider>();
-            if (rootTransformProvider == null)
+            var playerComponents = obj.gameObject.GetComponent<PlayerComponents>();
+
+            if (playerComponents != null)
             {
-                _isActive = false;
-                return;
+                _isActive = true;
             }
-
-            var playerComponents =
-                rootTransformProvider.RootTransform.GetComponent<PlayerComponents>();
-
-            _isActive = playerComponents != null;
         }
 
         private void OnTriggerExitHook(Collider obj)
         {
-            var rootTransformProvider = obj.GetComponent<RootTransformProvider>();
-            if (rootTransformProvider == null)
-                return;
-
-            var playerComponents =
-                rootTransformProvider.RootTransform.GetComponent<PlayerComponents>();
+            var playerComponents = obj.gameObject.GetComponent<PlayerComponents>();
 
             if (playerComponents != null)
             {

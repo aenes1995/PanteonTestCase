@@ -1,4 +1,5 @@
 using System;
+using Scripts.ContextSystem;
 using Scripts.Movement;
 using Scripts.Navigation;
 using Scripts.Player.Input;
@@ -31,6 +32,14 @@ namespace Scripts.Player
             StackableContainerTracker_HoldAnimation stackableTracker =
                 new StackableContainerTracker_HoldAnimation(globalParams.PlayerComponents.StackableContainer,
                     globalParams.PlayerComponents.Animator);
+
+            PlayerInfo playerInfo = new PlayerInfo()
+            {
+                Instance = globalParams.PlayerComponents.gameObject,
+                PlayerComponents = globalParams.PlayerComponents,
+            };
+
+            Context.Container_Singleton.TryAddObject(playerInfo);
         }
     }
 }

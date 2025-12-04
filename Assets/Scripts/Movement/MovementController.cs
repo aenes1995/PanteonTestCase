@@ -32,6 +32,12 @@ namespace Scripts.Movement
             return hasGroundBelow;
         }
 
+        public void Stop()
+        {
+            _animator.SetBool(AnimatorParams.IS_MOVING, false);
+            _rigidbody.angularVelocity = Vector3.zero;
+        }
+
         public void Move(Vector2 inputVector)
         {
             _rigidbody.angularVelocity = Vector3.zero;

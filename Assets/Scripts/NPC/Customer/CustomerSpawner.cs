@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using FSM;
+using PathCreation;
 using Scripts.ContextSystem;
 using Scripts.Movement;
 using Scripts.Navigation;
@@ -15,6 +16,7 @@ namespace Scripts.NPC.Customer
         private GameObject _luggagePrefabRef;
         private Transform _spawnPoint;
         private WaitingLineBase _firstWaitingLine;
+        private PathCreator _stairsPath;
 
         // TODO: TEST REMOVE LATER
         private int _limit = 5;
@@ -22,12 +24,13 @@ namespace Scripts.NPC.Customer
         //
         
         // TODO: integrate pool
-        public CustomerSpawner(GameObject customerPrefabRef, GameObject luggagePrefabRef, Transform spawnPoint, WaitingLineBase fistWaitingLine)
+        public CustomerSpawner(GameObject customerPrefabRef, GameObject luggagePrefabRef, Transform spawnPoint, WaitingLineBase fistWaitingLine, PathCreator stairsPath)
         {
             _customerPrefabRef = customerPrefabRef;
             _luggagePrefabRef = luggagePrefabRef;
             _spawnPoint = spawnPoint;
             _firstWaitingLine = fistWaitingLine;
+            _stairsPath = stairsPath;
         }
 
         public void StartSpawn()
@@ -55,13 +58,13 @@ namespace Scripts.NPC.Customer
             
             CustomerComponents customerComponents = customerGameObj.GetComponent<CustomerComponents>();
 
-            Customer customer = new Customer()
+            CustomerInfo customerInfo = new CustomerInfo()
             {
                 Instance = customerGameObj,
                 CustomerComponents = customerComponents
             };
             
-            Context.Container_InstanceID.TryAddInstance(instanceID, customer);
+            Context.Container_InstanceID.TryAddInstance(instanceID, customerInfo);
 
             MovementController movementController = new MovementController(customerGameObj.transform, customerComponents.Animator,
                 customerComponents.Rigidbody, customerComponents.MoveSpeed);
@@ -76,7 +79,7 @@ namespace Scripts.NPC.Customer
             CustomerFSM customerFsm = new CustomerFSM(new Dictionary<Enum, IFSMState>()
             {
                 {CustomerFSM.EState.Idle, new CustomerState_Idle()},
-                {CustomerFSM.EState.MoveTo_Stairs, new CustomerState_MoveTo_Stairs()},
+                {CustomerFSM.EState.MoveTo_Stairs, new CustomerState_MoveTo_Stairs(mover, customerComponents.StackableContainer, _stairsPath)},
                 {CustomerFSM.EState.MoveTo_Plane, new CustomerState_MoveTo_Plane()},
             }, CustomerFSM.EState.Idle);
             

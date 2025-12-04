@@ -36,11 +36,11 @@ namespace Scripts.NPC.Customer
             Next = next;
         }
 
-        protected virtual void OnEnteredHook()
+        protected virtual void OnEnteredHook(int customerInstanceID)
         {
         }
 
-        protected virtual void OnExitedHook()
+        protected virtual void OnExitedHook(int customerInstanceID)
         {
         }
 
@@ -74,7 +74,7 @@ namespace Scripts.NPC.Customer
             if (IsEmpty || _isProcessing)
                 return false;
             
-            _isProcessing = true;
+            // _isProcessing = true;
 
             int id = _customers.Dequeue();
 
@@ -84,12 +84,12 @@ namespace Scripts.NPC.Customer
             
             mover.MoveTo(_WaitingLineComponents.ExitPoint.position, () =>
             {
+                _isProcessing = false;
+                
                 UpdateAllPositions();
-                OnExitedHook();
+                OnExitedHook(id);
                 OnCustomerExited?.Invoke(id);
                 onCompletedCallback?.Invoke();
-
-                _isProcessing = false;
             });
 
             return true;
@@ -108,7 +108,7 @@ namespace Scripts.NPC.Customer
             if (!CanEnqueue())
                 return false;
 
-            _isProcessing = true;
+            // _isProcessing = true;
 
             _customers.Enqueue(customerInstanceID);
 
@@ -117,11 +117,11 @@ namespace Scripts.NPC.Customer
             var linePosition = GetLinePosition(_customers.Count - 1);
             mover.MoveTo(linePosition, () =>
             {
-                OnEnteredHook();
+                _isProcessing = false;
+                
+                OnEnteredHook(customerInstanceID);
                 OnCustomerEntered?.Invoke(customerInstanceID);
                 onCompletedCallback?.Invoke();
-                
-                _isProcessing = false;
             });
             
             return true;
