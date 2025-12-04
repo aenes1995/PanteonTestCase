@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3566657956496402137}
+  - component: {fileID: 2734029047469239766}
   - component: {fileID: 2071479826245574424}
   - component: {fileID: 680576308437431378}
   m_Layer: 0
@@ -34,6 +35,22 @@ Transform:
   - {fileID: 6553189806027436864}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2734029047469239766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924523581528484673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcfa01343d874395a9d20f534d3e7fa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Animator>k__BackingField: {fileID: 8931921689043874663}
+  <Agent>k__BackingField: {fileID: 0}
+  <StackableContainer>k__BackingField: {fileID: 0}
+  <MoveSpeed>k__BackingField: 5
 --- !u!54 &2071479826245574424
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -204,5 +221,10 @@ PrefabInstance:
 --- !u!4 &3248401170647804189 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3b9a1238a11300847830ca798ed52217, type: 3}
+  m_PrefabInstance: {fileID: 3070921519901282038}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8931921689043874663 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 3b9a1238a11300847830ca798ed52217, type: 3}
   m_PrefabInstance: {fileID: 3070921519901282038}
   m_PrefabAsset: {fileID: 0}

@@ -1,4 +1,6 @@
 using System;
+using Scripts.Movement;
+using Scripts.Navigation;
 using Scripts.Player.Input;
 
 namespace Scripts.Player
@@ -17,7 +19,13 @@ namespace Scripts.Player
         {
             PlayerInputReceiver_Joystick inputReceiver = new PlayerInputReceiver_Joystick(globalParams.Joystick);
             MovementController movementController = new MovementController(globalParams.PlayerComponents.RootTransform,
-                globalParams.PlayerComponents.Animator, inputReceiver, globalParams.MoveSpeed);
+                globalParams.PlayerComponents.Animator, globalParams.MoveSpeed);
+
+            AreaLinkDetector areaLinkDetector =
+                new AreaLinkDetector(globalParams.PlayerComponents.RootTransform);
+
+            PlayerController playerController = new PlayerController(movementController, inputReceiver,
+                globalParams.PlayerComponents.RootTransform, areaLinkDetector);
         }
     }
 }

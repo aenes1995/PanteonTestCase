@@ -1,9 +1,7 @@
 using System;
-using System.Collections.Generic;
+using Scripts.NPC;
 using Scripts.ObjectContainerSystem;
 using Scripts.Player;
-using Scripts.Player.Input;
-using UnityEngine;
 
 namespace Scripts.ContextSystem
 {
@@ -13,6 +11,7 @@ namespace Scripts.ContextSystem
         public class GlobalParams
         {
             public PlayerInstaller.GlobalParams PlayerParams;
+            public CustomerInstaller.GlobalParams CustomerParams;
         }
         
         public ObjectContainer_Singleton Container_Singleton { get; }
@@ -33,6 +32,7 @@ namespace Scripts.ContextSystem
             // do things here
 
             PlayerInstaller playerInstaller = new PlayerInstaller(_globalParams.PlayerParams);
+            CustomerInstaller customerInstaller = new CustomerInstaller(_globalParams.CustomerParams);
         }
     }
 }
