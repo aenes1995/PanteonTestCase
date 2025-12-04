@@ -13,9 +13,7 @@ namespace Scripts.Stackable
         
         [SerializeField] private Transform _containerTransform;
         [SerializeField] private Transform _startPoint;
-
-        [SerializeField] private Animator _animator;
-
+        
         [SerializeField] private float _itemMoveDuration = 0.2f;
         [SerializeField] private float _jumpAmount = 2;
         
@@ -103,12 +101,6 @@ namespace Scripts.Stackable
             UpdateAllStackablePositions();
             
             return true;
-        }
-
-        private void Update()
-        {
-            if(_animator != null)
-                _animator.SetBool("_isHolding", _stackableItems.Count != 0);
         }
     }
 }

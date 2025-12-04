@@ -1,0 +1,105 @@
+using System;
+using System.Collections.Generic;
+using FSM;
+using Scripts.ContextSystem;
+using Scripts.Movement;
+using Scripts.Navigation;
+using Scripts.Stackable;
+using UnityEngine;
+
+namespace Scripts.NPC.Customer
+{
+    public class CustomerSpawner
+    {
+        private GameObject _customerPrefabRef;
+        private GameObject _luggagePrefabRef;
+        private Transform _spawnPoint;
+        private WaitingLineBase _firstWaitingLine;
+
+        // TODO: TEST REMOVE LATER
+        private int _limit = 5;
+        private int _currentCount;
+        //
+        
+        // TODO: integrate pool
+        public CustomerSpawner(GameObject customerPrefabRef, GameObject luggagePrefabRef, Transform spawnPoint, WaitingLineBase fistWaitingLine)
+        {
+            _customerPrefabRef = customerPrefabRef;
+            _luggagePrefabRef = luggagePrefabRef;
+            _spawnPoint = spawnPoint;
+            _firstWaitingLine = fistWaitingLine;
+        }
+
+        public void StartSpawn()
+        {
+            var waitingLineTracker = SpawnCustomer();
+
+            waitingLineTracker.OnProgressed += onProgressed;
+
+            void onProgressed()
+            {
+                waitingLineTracker.OnProgressed -= onProgressed;
+
+                if (_currentCount < _limit)
+                {
+                    StartSpawn();
+                }
+            }
+        }
+        
+        private CustomerWaitingLineTracker SpawnCustomer()
+        {
+            var customerGameObj = GameObject.Instantiate(_customerPrefabRef, _spawnPoint.position, Quaternion.identity);
+
+            int instanceID = customerGameObj.GetInstanceID();
+            
+            CustomerComponents customerComponents = customerGameObj.GetComponent<CustomerComponents>();
+
+            Customer customer = new Customer()
+            {
+                Instance = customerGameObj,
+                CustomerComponents = customerComponents
+            };
+            
+            Context.Container_InstanceID.TryAddInstance(instanceID, customer);
+
+            MovementController movementController = new MovementController(customerGameObj.transform, customerComponents.Animator,
+                customerComponents.Rigidbody, customerComponents.MoveSpeed);
+
+            AreaLinkDetector areaLinkDetector = new AreaLinkDetector(customerGameObj.transform);
+
+            Mover mover = new Mover(movementController, customerGameObj.transform);
+            AreaLinkHandler areaLinkHandler = new AreaLinkHandler(customerGameObj.transform, mover, areaLinkDetector);
+
+            CustomerWaitingLineTracker customerWaitingLineTracker = new CustomerWaitingLineTracker(instanceID, _firstWaitingLine);
+
+            CustomerFSM customerFsm = new CustomerFSM(new Dictionary<Enum, IFSMState>()
+            {
+                {CustomerFSM.EState.Idle, new CustomerState_Idle()},
+                {CustomerFSM.EState.MoveTo_Stairs, new CustomerState_MoveTo_Stairs()},
+                {CustomerFSM.EState.MoveTo_Plane, new CustomerState_MoveTo_Plane()},
+            }, CustomerFSM.EState.Idle);
+            
+            customerFsm.Initialize();
+            
+            var luggageGameObj = GameObject.Instantiate(_luggagePrefabRef, customerGameObj.transform.position + Vector3.up, Quaternion.identity);
+
+            var stackableItem = luggageGameObj.GetComponent<StackableItem>();
+
+            customerComponents.StackableContainer.TryEnqueue(stackableItem);
+
+            StackableContainerTracker_HoldAnimation stackableTracker =
+                new StackableContainerTracker_HoldAnimation(customerComponents.StackableContainer,
+                    customerComponents.Animator);
+            
+            Context.Container_InstanceID.TryAddInstance(instanceID, mover);
+            Context.Container_InstanceID.TryAddInstance(instanceID, customerWaitingLineTracker);
+            Context.Container_InstanceID.TryAddInstance(instanceID, customerFsm);
+            
+            customerWaitingLineTracker.Enable();
+            customerWaitingLineTracker.Progress();
+
+            return customerWaitingLineTracker;
+        }
+    }
+}
