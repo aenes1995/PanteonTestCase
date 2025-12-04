@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Enhancer.Animation
+namespace Scripts.Animation
 {
     public class AnimationController
     {

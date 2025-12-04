@@ -1,4 +1,4 @@
-namespace Enhancer.Animation
+namespace Scripts.Animation
 {
     public enum EAnimationLayerID
     {
