@@ -1,3 +1,4 @@
+using Scripts.Animation;
 using UnityEngine;
 
 namespace Scripts.Movement
@@ -6,17 +7,17 @@ namespace Scripts.Movement
     {
         private Transform _playerTransform;
         private Animator _animator;
+        private Rigidbody _rigidbody;
 
         private float _moveSpeed;
-
-        private const string ANIMATOR_PARAM_IS_MOVING = "_isMoving";
-
+        
         private bool _isEnabled;
 
-        public MovementController(Transform playerTransform, Animator animator, float moveSpeed)
+        public MovementController(Transform playerTransform, Animator animator, Rigidbody rigidbody, float moveSpeed)
         {
             _playerTransform = playerTransform;
             _animator = animator;
+            _rigidbody = rigidbody;
             _moveSpeed = moveSpeed;
         }
 
@@ -33,9 +34,11 @@ namespace Scripts.Movement
 
         public void Move(Vector2 inputVector)
         {
+            _rigidbody.angularVelocity = Vector3.zero;
+            
             if (inputVector.magnitude <= 0.1)
             {
-                _animator.SetBool(ANIMATOR_PARAM_IS_MOVING, false);
+                _animator.SetBool(AnimatorParams.IS_MOVING, false);
                 return;
             }
 
@@ -44,7 +47,7 @@ namespace Scripts.Movement
 
             Vector3 targetPosition = _playerTransform.position + moveVector;
 
-            _animator.SetBool(ANIMATOR_PARAM_IS_MOVING, true);
+            _animator.SetBool(AnimatorParams.IS_MOVING, true);
 
             if (HasGroundBelow(targetPosition))
             {
