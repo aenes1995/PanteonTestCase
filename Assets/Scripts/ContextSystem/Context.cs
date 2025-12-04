@@ -30,7 +30,7 @@ namespace Scripts.ContextSystem
             // do things here
 
             PlayerInstaller playerInstaller = new PlayerInstaller(_globalParams.PlayerParams);
-            CustomerInstaller customerInstaller = new CustomerInstaller(_globalParams.CustomerParams);
+            CustomerSystemInstaller customerSystemInstaller = new CustomerSystemInstaller(_globalParams.CustomerParams);
         }
     }
 }
