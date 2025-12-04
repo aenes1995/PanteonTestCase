@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6553189806027436864}
+  - {fileID: 3364468841983914356}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2734029047469239766
@@ -48,8 +49,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Animator>k__BackingField: {fileID: 8931921689043874663}
-  <Agent>k__BackingField: {fileID: 0}
-  <StackableContainer>k__BackingField: {fileID: 0}
+  <Rigidbody>k__BackingField: {fileID: 2071479826245574424}
+  <StackableContainer>k__BackingField: {fileID: 5501783651170201829}
   <MoveSpeed>k__BackingField: 5
 --- !u!54 &2071479826245574424
 Rigidbody:
@@ -74,7 +75,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
@@ -228,3 +229,76 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 3b9a1238a11300847830ca798ed52217, type: 3}
   m_PrefabInstance: {fileID: 3070921519901282038}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5006797547044411357
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3566657956496402137}
+    m_Modifications:
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.766
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8142117842579993843, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+      propertyPath: m_Name
+      value: StackableContainer
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+--- !u!4 &3364468841983914356 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7767382528229582505, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+  m_PrefabInstance: {fileID: 5006797547044411357}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5501783651170201829 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 658076139917158200, guid: 6b39e1184e6858144bef4e70eb7c44da, type: 3}
+  m_PrefabInstance: {fileID: 5006797547044411357}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69c4a1a876ca4cfdaa0642f649c52eba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
