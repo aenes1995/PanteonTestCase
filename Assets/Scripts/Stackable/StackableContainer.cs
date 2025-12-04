@@ -10,9 +10,7 @@ namespace Scripts.Stackable
         [field: Min(1)]
         [field: SerializeField]
         public int Capacity { get; private set; } = 5;
-
-        [Min(0)] [SerializeField] private float _offsetY = 1;
-
+        
         [SerializeField] private Transform _containerTransform;
         [SerializeField] private Transform _startPoint;
 
@@ -35,7 +33,7 @@ namespace Scripts.Stackable
             if (IsFull)
                 return false;
             
-            var targetPos = _startPoint.localPosition + (Vector3.up * (_offsetY * _stackableItems.Count));
+            var targetPos = _startPoint.localPosition + (Vector3.up * (item.Size * _stackableItems.Count));
 
             item.DisableCollision();
             _stackableItems.Add(item);
@@ -85,7 +83,7 @@ namespace Scripts.Stackable
             foreach (var stackableItem in _stackableItems)
             {
                 var pos = stackableItem.transform.localPosition;
-                _allStackableSequence.Append(stackableItem.transform.DOLocalMoveY(pos.y - _offsetY, _itemMoveDuration));
+                _allStackableSequence.Append(stackableItem.transform.DOLocalMoveY(pos.y - stackableItem.Size, _itemMoveDuration));
             }
         }
         
