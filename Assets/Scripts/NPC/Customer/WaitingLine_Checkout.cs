@@ -1,3 +1,4 @@
+using Scripts.ContextSystem;
 using Scripts.InGameItem;
 
 namespace Scripts.NPC.Customer
@@ -16,9 +17,16 @@ namespace Scripts.NPC.Customer
             return _deliveredLuggageTracker.CurrentCount > 0;
         }
 
+        protected override void OnEnteredHook(int customerInstanceID)
+        {
+        }
+
         protected override void OnExitedHook(int customerInstanceID)
         {
             _deliveredLuggageTracker.Decrease();
+
+            Context.Container_InstanceID.TryGetInstance(customerInstanceID, out CustomerFSM customerFSM);
+            customerFSM.SwitchState(CustomerFSM.EState.MoveTo_Plane);
             
             // get money stackable from pool
             // enqueue to StackableContainer

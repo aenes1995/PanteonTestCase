@@ -1,5 +1,7 @@
 using System;
 using FSM;
+using Scripts.Movement;
+using UnityEngine;
 
 namespace Scripts.NPC.Customer
 {
@@ -11,9 +13,19 @@ namespace Scripts.NPC.Customer
         }
 
         public FSMBase FSM { get; set; }
+
+        private Mover _mover;
+        private Transform _planeTransform;
+
+        public CustomerState_MoveTo_Plane(Mover mover, Transform planeTransform)
+        {
+            _mover = mover;
+            _planeTransform = planeTransform;
+        }
         
         public void OnEnterHook()
         {
+            _mover.MoveTo(_planeTransform.position);
         }
 
         public void OnExitHook()

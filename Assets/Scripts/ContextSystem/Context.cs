@@ -1,12 +1,7 @@
 using System;
-using System.Linq;
-using Scripts.Core;
-using Scripts.InGameItem;
-using Scripts.NPC;
 using Scripts.NPC.Customer;
 using Scripts.ObjectContainerSystem;
 using Scripts.Player;
-using UnityEngine;
 
 namespace Scripts.ContextSystem
 {
@@ -31,19 +26,6 @@ namespace Scripts.ContextSystem
 
         public void InitializeContext()
         {
-            DeliveredLuggageTracker deliveredLuggageTracker = new DeliveredLuggageTracker();
-
-            Container_Singleton.TryAddObject(deliveredLuggageTracker);
-            
-            // NEED TO BE TESTED
-            var intializableComponents =
-                GameObject.FindObjectsOfType<MonoBehaviour>().OfType<IInitializableComponent>();
-            
-            foreach (IInitializableComponent component in intializableComponents) {
-                component.Initialize();
-            }
-            //
-            
             PlayerInstaller playerInstaller = new PlayerInstaller(_globalParams.PlayerParams);
             CustomerSystemInstaller customerSystemInstaller = new CustomerSystemInstaller(_globalParams.CustomerParams);
         }

@@ -1,6 +1,8 @@
 using System;
+using System.Linq;
 using PathCreation;
 using Scripts.ContextSystem;
+using Scripts.Core;
 using Scripts.InGameItem;
 using UnityEngine;
 
@@ -21,13 +23,24 @@ namespace Scripts.NPC.Customer
 
             public PathCreator StairsPath;
             public PathCreator StairsPath_2;
+
+            public CustomerPlane CustomerPlane;
         }
 
         public CustomerSystemInstaller(GlobalParams globalParams)
         {
             DeliveredLuggageTracker deliveredLuggageTracker = new DeliveredLuggageTracker();
-
+            
             Context.Container_Singleton.TryAddObject(deliveredLuggageTracker);
+            
+            // NEED TO BE TESTED
+            var intializableComponents =
+                GameObject.FindObjectsOfType<MonoBehaviour>().OfType<IInitializableComponent>();
+            
+            foreach (IInitializableComponent component in intializableComponents) {
+                component.Initialize();
+            }
+            //
             
             WaitingLine_Luggage waitingLineLuggage =
                 new WaitingLine_Luggage(globalParams.WaitingLineComponents_Luggage);
@@ -46,7 +59,7 @@ namespace Scripts.NPC.Customer
 
             CustomerSpawner customerSpawner = new CustomerSpawner(globalParams.CustomerPrefabRef,
                 globalParams.LuggagePrefabRef, globalParams.SpawnPoint, waitingLineLuggage, 
-                globalParams.StairsPath, globalParams.StairsPath_2);
+                globalParams.StairsPath, globalParams.StairsPath_2, globalParams.CustomerPlane);
             
             customerSpawner.StartSpawn();
             

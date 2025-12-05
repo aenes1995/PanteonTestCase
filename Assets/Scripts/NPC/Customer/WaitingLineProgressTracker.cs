@@ -79,10 +79,7 @@ namespace Scripts.NPC.Customer
             if (canEnqueue)
             {
                 _isWaitingForEnqueue = false;
-                _currentWaitingLine.TryEnqueue(_selfInstanceID, () =>
-                {
-                    OnProgressedHook();
-                });
+                _currentWaitingLine.TryEnqueue(_selfInstanceID, OnProgressedHook);
             }
         }
     }

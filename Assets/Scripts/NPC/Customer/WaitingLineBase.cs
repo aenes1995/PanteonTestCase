@@ -140,26 +140,27 @@ namespace Scripts.NPC.Customer
         {
             if (!CanEnqueue())
                 return false;
-            
+
+            if (_customers.Contains(customerInstanceID) || _customersToEnqueue.Contains(customerInstanceID))
+                return false;
+
             _customersToEnqueue.Add(customerInstanceID);
 
             Context.Container_InstanceID.TryGetInstance(customerInstanceID, out Mover mover);
-            _cachedMovers.TryAdd(customerInstanceID, mover);
+            _cachedMovers[customerInstanceID] = mover;
 
             int index = (_customersToEnqueue.Count - 1) + (_customers.Count);
             var linePosition = GetLinePosition(index);
 
-            _onEnqueuedCallbacks.TryAdd(customerInstanceID, onCompleted);
+            _onEnqueuedCallbacks[customerInstanceID] = onCompleted;
 
             var rot = Quaternion.LookRotation(-_offsetDirection);
-            
+
             mover.MoveTo(linePosition, () =>
             {
                 mover.RootTransform.DORotateQuaternion(rot, 0.2f);
-                
-                bool canGet = _onEnqueuedCallbacks.TryGetValue(customerInstanceID, out var callback);
 
-                if (canGet)
+                if (_onEnqueuedCallbacks.TryGetValue(customerInstanceID, out var callback))
                 {
                     _onEnqueuedCallbacks.Remove(customerInstanceID);
                     callback?.Invoke();
@@ -170,12 +171,12 @@ namespace Scripts.NPC.Customer
             {
                 _customersToEnqueue.Remove(customerInstanceID);
                 _customers.Enqueue(customerInstanceID);
-                
+
                 OnEnteredHook(customerInstanceID);
                 OnCustomerEntered?.Invoke(customerInstanceID);
                 onCompletedCallback?.Invoke();
             }
-            
+
             return true;
         }
     }
