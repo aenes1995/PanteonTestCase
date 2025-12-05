@@ -35,6 +35,8 @@ namespace Scripts.NPC.Customer
 
         public void StartSpawn()
         {
+            _currentCount++;
+
             var waitingLineTracker = SpawnCustomer();
 
             waitingLineTracker.OnProgressed += onProgressed;
@@ -50,7 +52,7 @@ namespace Scripts.NPC.Customer
             }
         }
         
-        private CustomerWaitingLineTracker SpawnCustomer()
+        private WaitingLineProgressTracker SpawnCustomer()
         {
             var customerGameObj = GameObject.Instantiate(_customerPrefabRef, _spawnPoint.position, Quaternion.identity);
 
@@ -74,7 +76,7 @@ namespace Scripts.NPC.Customer
             Mover mover = new Mover(movementController, customerGameObj.transform);
             AreaLinkHandler areaLinkHandler = new AreaLinkHandler(customerGameObj.transform, mover, areaLinkDetector);
 
-            CustomerWaitingLineTracker customerWaitingLineTracker = new CustomerWaitingLineTracker(instanceID, _firstWaitingLine);
+            WaitingLineProgressTracker waitingLineProgressTracker = new WaitingLineProgressTracker(instanceID, _firstWaitingLine);
 
             CustomerFSM customerFsm = new CustomerFSM(new Dictionary<Enum, IFSMState>()
             {
@@ -96,13 +98,13 @@ namespace Scripts.NPC.Customer
                     customerComponents.Animator);
             
             Context.Container_InstanceID.TryAddInstance(instanceID, mover);
-            Context.Container_InstanceID.TryAddInstance(instanceID, customerWaitingLineTracker);
+            Context.Container_InstanceID.TryAddInstance(instanceID, waitingLineProgressTracker);
             Context.Container_InstanceID.TryAddInstance(instanceID, customerFsm);
             
-            customerWaitingLineTracker.Enable();
-            customerWaitingLineTracker.Progress();
+            waitingLineProgressTracker.Enable();
+            waitingLineProgressTracker.Progress();
 
-            return customerWaitingLineTracker;
+            return waitingLineProgressTracker;
         }
     }
 }
