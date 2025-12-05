@@ -10,6 +10,8 @@ namespace Scripts.Stackable
         [field: Min(1)]
         [field: SerializeField]
         public int Capacity { get; private set; } = 5;
+
+        [SerializeField] private EStackableItemType _targetItemType = EStackableItemType.None;
         
         [SerializeField] private Transform _containerTransform;
         [SerializeField] private Transform _startPoint;
@@ -20,15 +22,18 @@ namespace Scripts.Stackable
         public bool IsFull => _stackableItems.Count >= Capacity;
         public bool IsEmpty => _stackableItems.Count == 0;
 
-        private List<StackableItem> _stackableItems = new();
+        private List<IStackableItem> _stackableItems = new();
 
         private Sequence _sequence;
 
         private Sequence _allStackableSequence;
 
-        public bool TryEnqueue(StackableItem item, Action onCompletedCallback = null)
+        public bool TryEnqueue(IStackableItem item, Action onCompletedCallback = null)
         {
             if (IsFull)
+                return false;
+
+            if (_targetItemType != EStackableItemType.None && _targetItemType != item.StackableItemType)
                 return false;
             
             var targetPos = _startPoint.localPosition + (Vector3.up * (item.Size * _stackableItems.Count));
@@ -37,16 +42,16 @@ namespace Scripts.Stackable
             _stackableItems.Add(item);
             
             
-            item.transform.SetParent(_containerTransform);
+            item.RootTransform.SetParent(_containerTransform);
             
             _sequence?.Kill();
             _sequence = DOTween.Sequence();
             
-            _sequence.Append(item.transform.DOLocalRotate(Vector3.zero, _itemMoveDuration));
-            _sequence.Join(item.transform.DOLocalMoveX(targetPos.x, _itemMoveDuration).SetEase(Ease.InOutSine));
-            _sequence.Join(item.transform.DOLocalMoveZ(targetPos.z, _itemMoveDuration).SetEase(Ease.InOutSine));
-            _sequence.Join(item.transform.DOLocalMoveY(targetPos.y + _jumpAmount, _itemMoveDuration / 2).SetEase(Ease.OutSine));
-            _sequence.Append(item.transform.DOLocalMoveY(targetPos.y, _itemMoveDuration / 2).SetEase(Ease.InSine));
+            _sequence.Append(item.RootTransform.DOLocalRotate(Vector3.zero, _itemMoveDuration));
+            _sequence.Join(item.RootTransform.DOLocalMoveX(targetPos.x, _itemMoveDuration).SetEase(Ease.InOutSine));
+            _sequence.Join(item.RootTransform.DOLocalMoveZ(targetPos.z, _itemMoveDuration).SetEase(Ease.InOutSine));
+            _sequence.Join(item.RootTransform.DOLocalMoveY(targetPos.y + _jumpAmount, _itemMoveDuration / 2).SetEase(Ease.OutSine));
+            _sequence.Append(item.RootTransform.DOLocalMoveY(targetPos.y, _itemMoveDuration / 2).SetEase(Ease.InSine));
             
             _sequence.OnComplete(() =>
             {
@@ -56,7 +61,7 @@ namespace Scripts.Stackable
             return true;
         }
 
-        public bool TryDequeue(out StackableItem stackableItem)
+        public bool TryDequeue(out IStackableItem stackableItem)
         {
             stackableItem = default;
             
@@ -68,7 +73,7 @@ namespace Scripts.Stackable
             _stackableItems.RemoveAt(_stackableItems.Count - 1);
             
             stackableItem.EnableCollision();
-            stackableItem.transform.SetParent(null);
+            stackableItem.RootTransform.SetParent(null);
 
             return true;
         }
@@ -80,12 +85,12 @@ namespace Scripts.Stackable
 
             foreach (var stackableItem in _stackableItems)
             {
-                var pos = stackableItem.transform.localPosition;
-                _allStackableSequence.Append(stackableItem.transform.DOLocalMoveY(pos.y - stackableItem.Size, _itemMoveDuration));
+                var pos = stackableItem.RootTransform.localPosition;
+                _allStackableSequence.Append(stackableItem.RootTransform.DOLocalMoveY(pos.y - stackableItem.Size, _itemMoveDuration));
             }
         }
         
-        public bool TryDequeueFirst(out StackableItem stackableItem)
+        public bool TryDequeueFirst(out IStackableItem stackableItem)
         {
             stackableItem = default;
 
@@ -96,7 +101,7 @@ namespace Scripts.Stackable
             _stackableItems.RemoveAt(0);
             
             stackableItem.EnableCollision();
-            stackableItem.transform.SetParent(null);
+            stackableItem.RootTransform.SetParent(null);
 
             UpdateAllStackablePositions();
             

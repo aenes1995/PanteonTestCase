@@ -27,15 +27,15 @@ namespace Scripts.Stackable
 
         private Sequence _sequence;
 
-        private void Transport(StackableItem stackableItem)
+        private void Transport(IStackableItem stackableItem)
         {
             _sequence?.Kill();
             _sequence = DOTween.Sequence();
             
-            stackableItem.transform.SetParent(_launcherTransform);
+            stackableItem.RootTransform.SetParent(_launcherTransform);
 
-            _sequence.Append(stackableItem.transform.DOMove(_targetTransform.position, _duration));
-            _sequence.Append(stackableItem.transform.DOMove(_launcherTopTransform.position, _duration_2));
+            _sequence.Append(stackableItem.RootTransform.DOMove(_targetTransform.position, _duration));
+            _sequence.Append(stackableItem.RootTransform.DOMove(_launcherTopTransform.position, _duration_2));
             
             _sequence.Append(_launcherTransform.DOMove(_launcherEndTransform.position, _launchDuration).OnComplete(() =>
             {

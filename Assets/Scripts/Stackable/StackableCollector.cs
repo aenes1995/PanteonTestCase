@@ -9,7 +9,7 @@ namespace Scripts.Stackable
     {
         [SerializeField] private StackableContainer _stackableContainer;
 
-        private Queue<StackableItem> _detectedItems = new();
+        private Queue<IStackableItem> _detectedItems = new();
 
         private bool _isProcessing = false;
         
@@ -20,7 +20,7 @@ namespace Scripts.Stackable
             if (rootTransformProvider == null)
                 return;
 
-            var stackableItem = rootTransformProvider.RootTransform.GetComponent<StackableItem>();
+            var stackableItem = rootTransformProvider.RootTransform.GetComponent<IStackableItem>();
 
             if (stackableItem == null)
                 return;
@@ -31,7 +31,7 @@ namespace Scripts.Stackable
             _detectedItems.Enqueue(stackableItem);
         }
 
-        private void Collect(StackableItem stackableItem)
+        private void Collect(IStackableItem stackableItem)
         {
             _isProcessing = true;
             

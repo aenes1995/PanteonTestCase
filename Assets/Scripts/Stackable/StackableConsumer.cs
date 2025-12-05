@@ -45,7 +45,7 @@ namespace Scripts.Stackable
             _otherStackableContainer = null;
         }
 
-        private void Collect(StackableItem stackableItem)
+        private void Collect(IStackableItem stackableItem)
         {
             bool canEnqueue = _stackableContainer.TryEnqueue(stackableItem, () =>
             {

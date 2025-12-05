@@ -89,7 +89,7 @@ namespace Scripts.NPC.Customer
             
             var luggageGameObj = GameObject.Instantiate(_luggagePrefabRef, customerGameObj.transform.position + Vector3.up, Quaternion.identity);
 
-            var stackableItem = luggageGameObj.GetComponent<StackableItem>();
+            var stackableItem = luggageGameObj.GetComponent<IStackableItem>();
 
             customerComponents.StackableContainer.TryEnqueue(stackableItem);
 
