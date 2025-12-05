@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using Scripts.ContextSystem;
 using Scripts.Movement;
 using UnityEngine;
@@ -50,6 +51,11 @@ namespace Scripts.NPC.Customer
 
         protected virtual void OnExitedHook(int customerInstanceID)
         {
+        }
+
+        public virtual bool IsAvailable()
+        {
+            return true;
         }
 
         private Vector3 GetLinePosition(int count)
@@ -144,9 +150,13 @@ namespace Scripts.NPC.Customer
             var linePosition = GetLinePosition(index);
 
             _onEnqueuedCallbacks.TryAdd(customerInstanceID, onCompleted);
+
+            var rot = Quaternion.LookRotation(-_offsetDirection);
             
             mover.MoveTo(linePosition, () =>
             {
+                mover.RootTransform.DORotateQuaternion(rot, 0.2f);
+                
                 bool canGet = _onEnqueuedCallbacks.TryGetValue(customerInstanceID, out var callback);
 
                 if (canGet)

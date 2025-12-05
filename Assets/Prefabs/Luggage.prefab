@@ -49,7 +49,7 @@ MonoBehaviour:
   <Colliders>k__BackingField:
   - {fileID: 8148536135443682541}
   <StackableItemType>k__BackingField: 1
-  <Size>k__BackingField: 0.4
+  <Size>k__BackingField: 0.45
 --- !u!1 &1114403212862575572
 GameObject:
   m_ObjectHideFlags: 0

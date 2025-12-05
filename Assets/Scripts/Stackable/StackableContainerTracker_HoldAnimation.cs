@@ -17,10 +17,7 @@ namespace Scripts.Stackable
 
         public override void Update()
         {
-            if (!_stackableContainer.IsEmpty)
-            {
-                _animator.SetBool(AnimatorParams.IS_HOLDING, true);
-            }
+            _animator.SetBool(AnimatorParams.IS_HOLDING, !_stackableContainer.IsEmpty);
         }
     }
 }

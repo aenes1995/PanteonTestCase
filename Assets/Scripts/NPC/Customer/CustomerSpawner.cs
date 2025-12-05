@@ -17,6 +17,7 @@ namespace Scripts.NPC.Customer
         private Transform _spawnPoint;
         private WaitingLineBase _firstWaitingLine;
         private PathCreator _stairsPath;
+        private PathCreator _stairsPath_2;
 
         // TODO: TEST REMOVE LATER
         private int _limit = 5;
@@ -24,13 +25,16 @@ namespace Scripts.NPC.Customer
         //
         
         // TODO: integrate pool
-        public CustomerSpawner(GameObject customerPrefabRef, GameObject luggagePrefabRef, Transform spawnPoint, WaitingLineBase fistWaitingLine, PathCreator stairsPath)
+        public CustomerSpawner(GameObject customerPrefabRef, GameObject luggagePrefabRef, 
+            Transform spawnPoint, WaitingLineBase fistWaitingLine, 
+            PathCreator stairsPath, PathCreator stairsPath_2)
         {
             _customerPrefabRef = customerPrefabRef;
             _luggagePrefabRef = luggagePrefabRef;
             _spawnPoint = spawnPoint;
             _firstWaitingLine = fistWaitingLine;
             _stairsPath = stairsPath;
+            _stairsPath_2 = stairsPath_2;
         }
 
         public void StartSpawn()
@@ -81,7 +85,8 @@ namespace Scripts.NPC.Customer
             CustomerFSM customerFsm = new CustomerFSM(new Dictionary<Enum, IFSMState>()
             {
                 {CustomerFSM.EState.Idle, new CustomerState_Idle()},
-                {CustomerFSM.EState.MoveTo_Stairs, new CustomerState_MoveTo_Stairs(mover, customerComponents.StackableContainer, _stairsPath)},
+                {CustomerFSM.EState.MoveTo_Stairs, new CustomerState_MoveTo_Stairs(mover, customerComponents.StackableContainer, 
+                    _stairsPath, _stairsPath_2, waitingLineProgressTracker, areaLinkHandler)},
                 {CustomerFSM.EState.MoveTo_Plane, new CustomerState_MoveTo_Plane()},
             }, CustomerFSM.EState.Idle);
             

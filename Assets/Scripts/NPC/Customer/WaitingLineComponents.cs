@@ -1,4 +1,4 @@
-using Scripts.Physics;
+using Scripts.Player;
 using UnityEngine;
 
 namespace Scripts.NPC.Customer
@@ -12,6 +12,6 @@ namespace Scripts.NPC.Customer
         
         [field: SerializeField] public int Capacity { get; private set; }
         
-        [field: SerializeField] public CollisionChecker_Unity CollisionChecker_ActivationTrigger { get; private set; }
+        [field: SerializeField] public PlayerDetector PlayerDetector { get; private set; }
     }
 }

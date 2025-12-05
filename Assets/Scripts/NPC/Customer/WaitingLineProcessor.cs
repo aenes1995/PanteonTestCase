@@ -1,5 +1,4 @@
 using Scripts.ContextSystem;
-using Scripts.Physics;
 using Scripts.Player;
 using UnityEngine;
 
@@ -8,58 +7,27 @@ namespace Scripts.NPC.Customer
     public class WaitingLineProcessor : ContextScript
     {
         private readonly WaitingLineBase _waitingLine;
-        private bool _isActive;
 
-        private CollisionChecker _activationTrigger;
+        private PlayerDetector _playerDetector;
         private float _delayDuration;
         private float _currentDuration;
 
         public WaitingLineProcessor(
             WaitingLineBase waitingLine,
-            CollisionChecker_Unity activationTrigger,
+            PlayerDetector playerDetector,
             float delayDuration = 0.2f) : base(true)
         {
             _waitingLine = waitingLine;
             _delayDuration = delayDuration;
-
-            _activationTrigger = new CollisionChecker(activationTrigger);
-
-            _activationTrigger.OnTriggerEnter += OnTriggerEnterHook;
-            _activationTrigger.OnTriggerExit  += OnTriggerExitHook;
-        }
-
-        public override void Dispose()
-        {
-            _activationTrigger.OnTriggerEnter -= OnTriggerEnterHook;
-            _activationTrigger.OnTriggerExit  -= OnTriggerExitHook;
-        }
-
-        private void OnTriggerEnterHook(Collider obj)
-        {
-            var playerComponents = obj.gameObject.GetComponent<PlayerComponents>();
-
-            if (playerComponents != null)
-            {
-                _isActive = true;
-            }
-        }
-
-        private void OnTriggerExitHook(Collider obj)
-        {
-            var playerComponents = obj.gameObject.GetComponent<PlayerComponents>();
-
-            if (playerComponents != null)
-            {
-                _isActive = false;
-            }
+            _playerDetector = playerDetector;
         }
 
         public override void Update()
         {
-            if (!_isActive)
+            if (!_playerDetector.IsPlayerDetected)
                 return;
 
-            if (_waitingLine.IsEmpty || _waitingLine.IsDequeuing)
+            if (_waitingLine.IsEmpty || _waitingLine.IsDequeuing || !_waitingLine.IsAvailable())
                 return;
 
             _currentDuration -= Time.deltaTime;

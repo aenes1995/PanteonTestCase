@@ -17,10 +17,13 @@ namespace Scripts.Stackable
         [SerializeField] private Transform _startPoint;
         
         [SerializeField] private float _itemMoveDuration = 0.2f;
+        [SerializeField] private float _updatePositionDuration = 0.1f;
         [SerializeField] private float _jumpAmount = 2;
         
         public bool IsFull => _stackableItems.Count >= Capacity;
         public bool IsEmpty => _stackableItems.Count == 0;
+
+        public int Count => _stackableItems.Count;
 
         private List<IStackableItem> _stackableItems = new();
 
@@ -48,15 +51,14 @@ namespace Scripts.Stackable
             _sequence = DOTween.Sequence();
             
             _sequence.Append(item.RootTransform.DOLocalRotate(Vector3.zero, _itemMoveDuration));
-            _sequence.Join(item.RootTransform.DOLocalMoveX(targetPos.x, _itemMoveDuration).SetEase(Ease.InOutSine));
-            _sequence.Join(item.RootTransform.DOLocalMoveZ(targetPos.z, _itemMoveDuration).SetEase(Ease.InOutSine));
-            _sequence.Join(item.RootTransform.DOLocalMoveY(targetPos.y + _jumpAmount, _itemMoveDuration / 2).SetEase(Ease.OutSine));
-            _sequence.Append(item.RootTransform.DOLocalMoveY(targetPos.y, _itemMoveDuration / 2).SetEase(Ease.InSine));
+            _sequence.Join(item.RootTransform.DOLocalJump(targetPos, _jumpAmount, 1, _itemMoveDuration));
             
             _sequence.OnComplete(() =>
             {
                 onCompletedCallback?.Invoke();
             });
+
+            _sequence.Play();
             
             return true;
         }
@@ -86,7 +88,7 @@ namespace Scripts.Stackable
             foreach (var stackableItem in _stackableItems)
             {
                 var pos = stackableItem.RootTransform.localPosition;
-                _allStackableSequence.Append(stackableItem.RootTransform.DOLocalMoveY(pos.y - stackableItem.Size, _itemMoveDuration));
+                _allStackableSequence.Append(stackableItem.RootTransform.DOLocalMoveY(pos.y - stackableItem.Size, _updatePositionDuration));
             }
         }
         
@@ -106,6 +108,22 @@ namespace Scripts.Stackable
             UpdateAllStackablePositions();
             
             return true;
+        }
+
+        public List<IStackableItem> DequeueAll()
+        {
+            List<IStackableItem> items = new();
+
+            foreach (var item in _stackableItems)
+            {            
+                item.EnableCollision();
+                item.RootTransform.SetParent(null);
+                items.Add(item);
+            }
+            
+            _stackableItems.Clear();
+            
+            return items;
         }
     }
 }

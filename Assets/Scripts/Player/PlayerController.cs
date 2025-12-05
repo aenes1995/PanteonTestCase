@@ -88,13 +88,11 @@ namespace Scripts.Player
             Vector3 dir = (end - start).normalized;
             
             var rotation = Quaternion.LookRotation(dir);
+
+            _sequence.Append(_playerTransform.DOMove(currentLink.Start.position, 0.2f)
+                .SetEase(Ease.Linear));
             
-            _playerTransform.DOMove(currentLink.End.position, 1.5f)
-                .SetEase(Ease.Linear)
-                .OnComplete(() =>
-                {
-                    _inLinkTransition = false;
-                });
+            _sequence.Join(_playerTransform.DORotateQuaternion(rotation, 0.2f).SetEase(Ease.InOutSine));
             
             _sequence.Append(_playerTransform.DOMove(currentLink.End.position, 1.5f)
                 .SetEase(Ease.Linear)
@@ -103,7 +101,6 @@ namespace Scripts.Player
                     _inLinkTransition = false;
                 }));
 
-            _sequence.Join(_playerTransform.DORotateQuaternion(rotation, 0.2f).SetEase(Ease.InOutSine));
         }
     }
 }

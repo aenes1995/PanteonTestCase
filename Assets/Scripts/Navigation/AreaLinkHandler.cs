@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using Scripts.ContextSystem;
 using Scripts.Movement;
@@ -10,6 +11,8 @@ namespace Scripts.Navigation
         private Transform _rootTransform;
         private Mover _mover { get; }
         private AreaLinkDetector _areaLinkDetector { get; }
+
+        public Action OnAreaLinkCompleted;
         
         private bool _inLinkTransition;
 
@@ -49,14 +52,19 @@ namespace Scripts.Navigation
 
             var rotation = Quaternion.LookRotation(dir);
             
+            _sequence.Append(_rootTransform.DOMove(currentLink.Start.position, 0.2f)
+                .SetEase(Ease.Linear));
+            
+            _sequence.Join(_rootTransform.DORotateQuaternion(rotation, 0.2f).SetEase(Ease.InOutSine));
+            
             _sequence.Append(_rootTransform.DOMove(currentLink.End.position, 1.5f)
                     .SetEase(Ease.Linear)
                     .OnComplete(() =>
                     {
                         _inLinkTransition = false;
+                        
+                        OnAreaLinkCompleted?.Invoke();
                     }));
-
-            _sequence.Join(_rootTransform.DORotateQuaternion(rotation, 0.2f).SetEase(Ease.InOutSine));
         }
     }
 }

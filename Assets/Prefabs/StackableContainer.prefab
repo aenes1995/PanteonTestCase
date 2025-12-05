@@ -57,7 +57,7 @@ Transform:
   m_GameObject: {fileID: 8142117842579993843}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.549, z: 0.848}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -77,9 +77,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Capacity>k__BackingField: 5
-  _offsetY: 0.2
+  _targetItemType: 0
   _containerTransform: {fileID: 7767382528229582505}
   _startPoint: {fileID: 1859811960158241017}
-  _animator: {fileID: 0}
   _itemMoveDuration: 0.2
   _jumpAmount: 2

@@ -20,14 +20,14 @@ namespace Scripts.Player
         public PlayerInstaller(GlobalParams globalParams)
         {
             PlayerInputReceiver_Joystick inputReceiver = new PlayerInputReceiver_Joystick(globalParams.Joystick);
-            MovementController movementController = new MovementController(globalParams.PlayerComponents.RootTransform,
+            MovementController movementController = new MovementController(globalParams.PlayerComponents.transform,
                 globalParams.PlayerComponents.Animator, globalParams.PlayerComponents.Rigidbody, globalParams.MoveSpeed);
 
             AreaLinkDetector areaLinkDetector =
-                new AreaLinkDetector(globalParams.PlayerComponents.RootTransform);
+                new AreaLinkDetector(globalParams.PlayerComponents.transform);
 
             PlayerController playerController = new PlayerController(movementController, inputReceiver,
-                globalParams.PlayerComponents.RootTransform, areaLinkDetector);
+                globalParams.PlayerComponents.transform, areaLinkDetector);
 
             StackableContainerTracker_HoldAnimation stackableTracker =
                 new StackableContainerTracker_HoldAnimation(globalParams.PlayerComponents.StackableContainer,

@@ -7,7 +7,7 @@ namespace Scripts.Movement
 {
     public class Mover : ContextScript
     {
-        private Transform _rootTransform { get; }
+        public Transform RootTransform { get; }
         private MovementController _movementController { get; }
 
         private Vector3 _targetPos;
@@ -26,7 +26,7 @@ namespace Scripts.Movement
             : base(true)
         {
             _movementController = movementController;
-            _rootTransform = rootTransform;
+            RootTransform = rootTransform;
         }
 
         // ✅ TEK NOKTAYA YÜRÜME
@@ -59,7 +59,7 @@ namespace Scripts.Movement
             if (!_hasTarget && !_isPathMode)
                 return;
 
-            Vector3 toTarget = _targetPos - _rootTransform.position;
+            Vector3 toTarget = _targetPos - RootTransform.position;
             toTarget.y = 0f;
 
             if (toTarget.magnitude < TARGET_EPSILON)
