@@ -2,6 +2,7 @@ using System;
 using Scripts.NPC.Customer;
 using Scripts.ObjectContainerSystem;
 using Scripts.Player;
+using Scripts.UI;
 
 namespace Scripts.ContextSystem
 {
@@ -12,6 +13,7 @@ namespace Scripts.ContextSystem
         {
             public PlayerInstaller.GlobalParams PlayerParams;
             public CustomerSystemInstaller.GlobalParams CustomerParams;
+            public UIInstaller.GlobalParams UIParams;
         }
 
         public static ObjectContainer_Singleton Container_Singleton { get; } = new();
@@ -28,6 +30,7 @@ namespace Scripts.ContextSystem
         {
             PlayerInstaller playerInstaller = new PlayerInstaller(_globalParams.PlayerParams);
             CustomerSystemInstaller customerSystemInstaller = new CustomerSystemInstaller(_globalParams.CustomerParams);
+            UIInstaller uiInstaller = new UIInstaller(_globalParams.UIParams);
         }
     }
 }

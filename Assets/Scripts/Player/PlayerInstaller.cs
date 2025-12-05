@@ -4,6 +4,8 @@ using Scripts.Movement;
 using Scripts.Navigation;
 using Scripts.Player.Input;
 using Scripts.Stackable;
+using Scripts.UI;
+using UnityEngine;
 
 namespace Scripts.Player
 {
@@ -20,6 +22,12 @@ namespace Scripts.Player
         public PlayerInstaller(GlobalParams globalParams)
         {
             PlayerInputReceiver_Joystick inputReceiver = new PlayerInputReceiver_Joystick(globalParams.Joystick);
+
+            MoneyController moneyController = new MoneyController(globalParams.PlayerComponents.InitialMoney);
+            Context.Container_Singleton.TryAddObject(moneyController);
+
+            PlayerMoneyEmitter playerMoneyEmitter = new PlayerMoneyEmitter(globalParams.PlayerComponents.Particle_MoneyFlow, moneyController);
+            
             MovementController movementController = new MovementController(globalParams.PlayerComponents.transform,
                 globalParams.PlayerComponents.Animator, globalParams.PlayerComponents.Rigidbody, globalParams.MoveSpeed);
 

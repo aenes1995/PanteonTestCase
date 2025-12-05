@@ -294,6 +294,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1359873984382441481}
+  - component: {fileID: 4894233015894763930}
   m_Layer: 5
   m_Name: MoneyDisplayWidget
   m_TagString: Untagged
@@ -322,3 +323,17 @@ RectTransform:
   m_AnchoredPosition: {x: -50, y: -50}
   m_SizeDelta: {x: 320, y: 80}
   m_Pivot: {x: 1, y: 1}
+--- !u!114 &4894233015894763930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8296973813437713352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40e9df65f9814f34a3dc7f36f274ad9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _text: {fileID: 8695687929592940883}
+  _duration: 0.3
