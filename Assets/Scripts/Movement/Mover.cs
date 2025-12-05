@@ -104,8 +104,9 @@ namespace Scripts.Movement
         {
             ClearMovement();
 
-            _onCompletedCallback?.Invoke();
-            _onCompletedCallback = null; // safety
+            var callback = _onCompletedCallback;
+            _onCompletedCallback = null;
+            callback?.Invoke();
         }
 
         private void ClearMovement()
