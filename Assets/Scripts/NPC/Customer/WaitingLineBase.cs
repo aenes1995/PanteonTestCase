@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Scripts.ContextSystem;
 using Scripts.Movement;
-using Scripts.Physics;
 using UnityEngine;
 
 namespace Scripts.NPC.Customer
@@ -17,18 +16,27 @@ namespace Scripts.NPC.Customer
         public WaitingLineBase Next { get; private set; }
 
         private Queue<int> _customers = new();
+        private HashSet<int> _customersToEnqueue = new();
 
+        private Dictionary<int, Action> _onEnqueuedCallbacks = new();
+
+        private Dictionary<int, Mover> _cachedMovers = new();
+        
         public int Count => _customers.Count;
 
-        public bool IsFull => _customers.Count >= _WaitingLineComponents.Capacity;
+        public bool IsFull => _customers.Count + _customersToEnqueue.Count >= _WaitingLineComponents.Capacity;
         public bool IsEmpty => _customers.Count == 0;
 
-        private bool _isProcessing;
-        private bool _isActive;
+        public bool IsDequeuing { get; private set; }
+
+        private Vector3 _offsetDirection;
         
         public WaitingLineBase(WaitingLineComponents waitingLineComponents)
         {
             _WaitingLineComponents = waitingLineComponents;
+
+            _offsetDirection =
+                (waitingLineComponents.LineStartPoint.position - waitingLineComponents.ExitPoint.position).normalized;
         }
 
         public void SetNext(WaitingLineBase next)
@@ -44,26 +52,36 @@ namespace Scripts.NPC.Customer
         {
         }
 
-        private Vector3 GetLinePosition(int index)
+        private Vector3 GetLinePosition(int count)
         {
             Transform startPoint = _WaitingLineComponents.LineStartPoint;
             float offset = _WaitingLineComponents.Offset;
             
-            Vector3 pos = startPoint.position + (-startPoint.forward * (offset * index));
+            Vector3 pos = startPoint.position + (_offsetDirection * (offset * count));
             return pos;
         }
 
-        private void UpdateAllPositions()
+        private void UpdateAllPositions(int dequeuedInstanceID = -1)
         {
-            int index = 0;
+            int count = 0;
             
-            foreach (var customerInstanceID in _customers)
+            foreach (var keyValuePair in _cachedMovers)
             {
-                Context.Container_InstanceID.TryGetInstance(customerInstanceID, out Mover mover);
-                var pos = GetLinePosition(index);
-                mover.MoveTo(pos);
+                int instanceID = keyValuePair.Key;
+                
+                if(instanceID == dequeuedInstanceID)
+                    continue;
 
-                index++;
+                bool canGet = _onEnqueuedCallbacks.TryGetValue(instanceID, out var callback);
+
+                if (!canGet)
+                    continue;
+                
+                var mover = keyValuePair.Value;
+                var pos = GetLinePosition(count);
+                mover.MoveTo(pos, callback);
+            
+                count++;
             }
         }
 
@@ -71,33 +89,42 @@ namespace Scripts.NPC.Customer
         {
             customerInstanceID = -1;
             
-            if (IsEmpty || _isProcessing)
+            if (IsEmpty || IsDequeuing)
                 return false;
             
-            // _isProcessing = true;
+            IsDequeuing = true;
 
             int id = _customers.Dequeue();
 
             customerInstanceID = id;
             
-            Context.Container_InstanceID.TryGetInstance(customerInstanceID, out Mover mover);
+            bool canGetMover = _cachedMovers.TryGetValue(customerInstanceID, out var mover);
             
-            mover.MoveTo(_WaitingLineComponents.ExitPoint.position, () =>
+            if (!canGetMover)
             {
-                _isProcessing = false;
+                Context.Container_InstanceID.TryGetInstance(customerInstanceID, out mover);
+            }
+            
+            mover.MoveTo(_WaitingLineComponents.ExitPoint.position, onCompleted);
+
+            void onCompleted()
+            {
+                IsDequeuing = false;
+
+                _cachedMovers.Remove(id);
                 
                 UpdateAllPositions();
                 OnExitedHook(id);
                 OnCustomerExited?.Invoke(id);
                 onCompletedCallback?.Invoke();
-            });
+            }
 
             return true;
         }
 
         public bool CanEnqueue()
         {
-            if (IsFull || _isProcessing)
+            if (IsFull)
                 return false;
 
             return true;
@@ -107,22 +134,37 @@ namespace Scripts.NPC.Customer
         {
             if (!CanEnqueue())
                 return false;
-
-            // _isProcessing = true;
-
-            _customers.Enqueue(customerInstanceID);
+            
+            _customersToEnqueue.Add(customerInstanceID);
 
             Context.Container_InstanceID.TryGetInstance(customerInstanceID, out Mover mover);
+            _cachedMovers.TryAdd(customerInstanceID, mover);
 
-            var linePosition = GetLinePosition(_customers.Count - 1);
+            int index = (_customersToEnqueue.Count - 1) + (_customers.Count);
+            var linePosition = GetLinePosition(index);
+
+            _onEnqueuedCallbacks.TryAdd(customerInstanceID, onCompleted);
+            
             mover.MoveTo(linePosition, () =>
             {
-                _isProcessing = false;
+                bool canGet = _onEnqueuedCallbacks.TryGetValue(customerInstanceID, out var callback);
+
+                if (canGet)
+                {
+                    _onEnqueuedCallbacks.Remove(customerInstanceID);
+                    callback?.Invoke();
+                }
+            });
+
+            void onCompleted()
+            {
+                _customersToEnqueue.Remove(customerInstanceID);
+                _customers.Enqueue(customerInstanceID);
                 
                 OnEnteredHook(customerInstanceID);
                 OnCustomerEntered?.Invoke(customerInstanceID);
                 onCompletedCallback?.Invoke();
-            });
+            }
             
             return true;
         }

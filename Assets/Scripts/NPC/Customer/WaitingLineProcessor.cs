@@ -59,7 +59,7 @@ namespace Scripts.NPC.Customer
             if (!_isActive)
                 return;
 
-            if (_waitingLine.Count == 0)
+            if (_waitingLine.IsEmpty || _waitingLine.IsDequeuing)
                 return;
 
             _currentDuration -= Time.deltaTime;
