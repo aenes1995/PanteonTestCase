@@ -78,14 +78,19 @@ namespace Scripts.NPC.Customer
                 if(instanceID == dequeuedInstanceID)
                     continue;
 
-                bool canGet = _onEnqueuedCallbacks.TryGetValue(instanceID, out var callback);
-
-                if (!canGet)
-                    continue;
-                
                 var mover = keyValuePair.Value;
                 var pos = GetLinePosition(count);
-                mover.MoveTo(pos, callback);
+                
+                bool hasCallback = _onEnqueuedCallbacks.TryGetValue(instanceID, out var callback);
+
+                if (hasCallback)
+                {
+                    mover.MoveTo(pos, callback);
+                }
+                else
+                {
+                    mover.MoveTo(pos);
+                }
             
                 count++;
             }
@@ -112,7 +117,7 @@ namespace Scripts.NPC.Customer
             }
             
             mover.MoveTo(_WaitingLineComponents.ExitPoint.position, onCompleted);
-
+            
             void onCompleted()
             {
                 IsDequeuing = false;
@@ -120,6 +125,7 @@ namespace Scripts.NPC.Customer
                 _cachedMovers.Remove(id);
                 
                 UpdateAllPositions();
+                
                 OnExitedHook(id);
                 OnCustomerExited?.Invoke(id);
                 onCompletedCallback?.Invoke();
