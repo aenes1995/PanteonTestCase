@@ -20,6 +20,7 @@ namespace Scripts.UI
         {
             Context.Container_Singleton.TryGetObject(out _moneyController);
 
+            // NOTE: it would be better with a message system for unnecessary dependencies.
             _moneyController.OnUpdated += OnMoneyUpdated;
             _text.text = "" + _moneyController.CurrentValue;
         }
