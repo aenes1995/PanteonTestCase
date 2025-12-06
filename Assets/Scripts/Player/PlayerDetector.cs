@@ -44,8 +44,11 @@ namespace Scripts.Player
 
         private void OnDestroy()
         {
-            _collisionChecker.OnTriggerEnter -= OnTriggerEnterHook;
-            _collisionChecker.OnTriggerExit -= OnTriggerExitHook;
+            if (_collisionChecker != null)
+            {
+                _collisionChecker.OnTriggerEnter -= OnTriggerEnterHook;
+                _collisionChecker.OnTriggerExit -= OnTriggerExitHook;
+            }
         }
 
         private void OnTriggerEnterHook(Collider obj)

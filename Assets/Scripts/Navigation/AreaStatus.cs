@@ -6,9 +6,9 @@ namespace Scripts.Navigation
     {
         public bool IsEnabled { get; private set; }
 
-        public void Enable()
+        public void SetStatus(bool value)
         {
-            IsEnabled = true;
+            IsEnabled = value;
         }
     }
 }
