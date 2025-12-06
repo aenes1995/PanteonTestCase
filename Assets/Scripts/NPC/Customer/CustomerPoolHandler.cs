@@ -62,6 +62,7 @@ namespace Scripts.NPC.Customer
         {
             _Mover.Stop();
             _CustomerFsm.SwitchState(CustomerFSM.EState.Idle);
+            _WaitingLineProgressTracker.Disable();
             _WaitingLineProgressTracker.Reset();
         }
     }

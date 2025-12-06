@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using FSM;
 using PathCreation;
 using Scripts.ContextSystem;
+using Scripts.Core;
 using Scripts.Movement;
 using Scripts.Navigation;
 using Scripts.Pooling;
@@ -11,7 +12,7 @@ using UnityEngine;
 
 namespace Scripts.NPC.Customer
 {
-    public class CustomerSpawner
+    public class CustomerSpawner : ContextScript
     {
         private Transform _spawnPoint;
         private WaitingLineBase _firstWaitingLine;
@@ -19,12 +20,11 @@ namespace Scripts.NPC.Customer
         private PathCreator _stairsPath_2;
         private CustomerPlane _customerPlane;
 
-        // TODO: TEST REMOVE LATER
-        private int _limit = 10;
+        private int _batchCount = 1;
         private int _currentCount;
-        //
-        
-        // TODO: integrate pool
+
+        private float _spawnDelay = 0.5f;
+        private float _currentDuration;
 
         private GameObjectPool_Luggage _gameObjectPoolLuggage;
         private GameObjectPool_Customer _gameObjectPoolCustomer;
@@ -40,31 +40,62 @@ namespace Scripts.NPC.Customer
 
             Context.Container_Singleton.TryGetObject(out _gameObjectPoolLuggage);
             Context.Container_Singleton.TryGetObject(out _gameObjectPoolCustomer);
+            
+            MessageBus.Subscribe<OnAllCustomersTransportedArgs>(OnAllCustomersTransported);
+
+            _gameObjectPoolCustomer.OnNewInstanceCreated += OnNewInstanceCreatedCustomer;
+
+            InitialPreCustomerPool();
         }
 
-        public void StartSpawn()
+        private void InitialPreCustomerPool()
         {
-            _currentCount++;
-
-            var waitingLineTracker = SpawnCustomer();
-
-            waitingLineTracker.OnProgressed += onProgressed;
-
-            void onProgressed()
+            foreach (var obj in _gameObjectPoolCustomer.AvailableObjects)
             {
-                waitingLineTracker.OnProgressed -= onProgressed;
-
-                if (_currentCount < _limit)
-                {
-                    StartSpawn();
-                }
+                CreateCustomer(obj);
             }
         }
-        
-        private WaitingLineProgressTracker SpawnCustomer()
+
+        public override void Dispose()
         {
-            var customerGameObj = _gameObjectPoolCustomer.Alloc();
+            MessageBus.Unsubscribe<OnAllCustomersTransportedArgs>(OnAllCustomersTransported);
             
+            _gameObjectPoolCustomer.OnNewInstanceCreated -= OnNewInstanceCreatedCustomer;
+        }
+        
+        private void OnNewInstanceCreatedCustomer(GameObject obj)
+        {
+            CreateCustomer(obj);
+        }
+
+        private void OnAllCustomersTransported(OnAllCustomersTransportedArgs args)
+        {
+            _currentDuration = 0;
+            _currentCount = 0;
+        }
+        
+        public override void Update()
+        {
+            if (_currentCount >= _batchCount)
+            {
+                return;
+            }
+
+            if (_currentDuration >= _spawnDelay)
+            {
+                _currentDuration = 0;
+                
+                SpawnCustomer();
+                
+                _currentCount++;
+                return;
+            }
+
+            _currentDuration += Time.deltaTime;
+        }
+
+        private void CreateCustomer(GameObject customerGameObj)
+        {
             customerGameObj.transform.position = _spawnPoint.position;
             customerGameObj.transform.rotation = Quaternion.identity;
             
@@ -104,14 +135,6 @@ namespace Scripts.NPC.Customer
             
             customerFsm.Initialize();
 
-            var luggageGameObj = _gameObjectPoolLuggage.Alloc();
-            luggageGameObj.transform.position = customerGameObj.transform.position + Vector3.up;
-            luggageGameObj.transform.rotation = Quaternion.identity;
-            
-            var stackableItem = luggageGameObj.GetComponent<IStackableItem>();
-
-            customerComponents.StackableContainer.TryAdd(stackableItem);
-
             StackableContainerTracker_HoldAnimation stackableTracker =
                 new StackableContainerTracker_HoldAnimation(customerComponents.StackableContainer,
                     customerComponents.Animator);
@@ -119,11 +142,28 @@ namespace Scripts.NPC.Customer
             Context.Container_InstanceID.TryAddInstance(instanceID, mover);
             Context.Container_InstanceID.TryAddInstance(instanceID, waitingLineProgressTracker);
             Context.Container_InstanceID.TryAddInstance(instanceID, customerFsm);
+        }
+
+        private void SpawnCustomer()
+        {
+            var obj = _gameObjectPoolCustomer.Alloc();
+            obj.transform.position = _spawnPoint.position;
+
+            Context.Container_InstanceID.TryGetInstance(obj.GetInstanceID(), out CustomerInfo customerInfo);
+            
+            var luggageGameObj = _gameObjectPoolLuggage.Alloc();
+            luggageGameObj.transform.position = obj.transform.position + Vector3.up;
+            luggageGameObj.transform.rotation = Quaternion.identity;
+            
+            var stackableItem = luggageGameObj.GetComponent<IStackableItem>();
+
+            customerInfo.CustomerComponents.StackableContainer.TryAdd(stackableItem);
+
+            Context.Container_InstanceID.TryGetInstance(obj.GetInstanceID(),
+                out WaitingLineProgressTracker waitingLineProgressTracker);
             
             waitingLineProgressTracker.Enable();
             waitingLineProgressTracker.Progress();
-
-            return waitingLineProgressTracker;
         }
     }
 }

@@ -1,15 +1,11 @@
 using System;
 using DG.Tweening;
-using Scripts.Core;
-using Scripts.Physics;
 using UnityEngine;
 
 namespace Scripts.Player
 {
-    public class PlayerDetector : MonoBehaviour, IInitializableComponent
+    public class PlayerDetector : MonoBehaviour
     {
-        [SerializeField] private CollisionChecker_Unity _collisionCheckerUnity;
-
         [SerializeField] private SpriteRenderer _spriteRenderer;
 
         [SerializeField] private Color _detectedColor;
@@ -20,42 +16,16 @@ namespace Scripts.Player
         public Action<PlayerComponents> OnPlayerDetected;
         public Action OnPlayerUndetected;
         public bool IsPlayerDetected { get; private set; }
-
-        private CollisionChecker _collisionChecker;
-
-        public bool IsInitialized { get; set; }
-
+        
         private Sequence _colorSequence;
 
-        public void Initialize()
+        private void Awake()
         {
-            if (IsInitialized)
-                return;
-
-            IsInitialized = true;
-
             _defaultColor = _spriteRenderer.color;
-
-            _collisionChecker = new CollisionChecker(_collisionCheckerUnity);
-
-            _collisionChecker.OnTriggerEnter += OnTriggerEnterHook;
-            _collisionChecker.OnTriggerExit += OnTriggerExitHook;
         }
-
-        private void OnDestroy()
+        
+        private void OnTriggerEnter(Collider obj)
         {
-            if (_collisionChecker != null)
-            {
-                _collisionChecker.OnTriggerEnter -= OnTriggerEnterHook;
-                _collisionChecker.OnTriggerExit -= OnTriggerExitHook;
-            }
-        }
-
-        private void OnTriggerEnterHook(Collider obj)
-        {
-            if (!IsInitialized)
-                return;
-
             if (IsPlayerDetected)
                 return;
             
@@ -73,11 +43,8 @@ namespace Scripts.Player
             }
         }
 
-        private void OnTriggerExitHook(Collider obj)
+        private void OnTriggerExit(Collider obj)
         {
-            if (!IsInitialized)
-                return;
-            
             if (!IsPlayerDetected)
                 return;
             

@@ -94,7 +94,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3966029753808228549}
   - component: {fileID: 5319609983454426792}
-  - component: {fileID: 673325539114632020}
   - component: {fileID: 8703805127017730146}
   m_Layer: 0
   m_Name: PlayerDetector
@@ -131,22 +130,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 603b8b16308441c7b2d9fffffd2db544, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _collisionCheckerUnity: {fileID: 673325539114632020}
   _spriteRenderer: {fileID: 8576726871841529905}
   _detectedColor: {r: 0.17106025, g: 1, b: 0.16509432, a: 1}
   _colorChangeDuration: 0.2
---- !u!114 &673325539114632020
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7885257390101410737}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4852596f436e9d94fa6e98d7fe0cc7e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!135 &8703805127017730146
 SphereCollider:
   m_ObjectHideFlags: 0

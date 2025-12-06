@@ -2929,6 +2929,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StackableDeliveryLine
       objectReference: {fileID: 0}
+    - target: {fileID: 3912150549822468015, guid: 900073e81eae01c46be22d7e2ae41cf4, type: 3}
+      propertyPath: <Capacity>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8403682029666182215, guid: 900073e81eae01c46be22d7e2ae41cf4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.17
@@ -3120,6 +3124,10 @@ PrefabInstance:
     - target: {fileID: 7244392483927510983, guid: 1a44f7b141e5dde499ab804440239368, type: 3}
       propertyPath: m_Name
       value: CustomerPlane
+      objectReference: {fileID: 0}
+    - target: {fileID: 7760285967227030772, guid: 1a44f7b141e5dde499ab804440239368, type: 3}
+      propertyPath: _capacity
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

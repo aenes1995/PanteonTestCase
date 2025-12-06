@@ -37,8 +37,9 @@ namespace Scripts.NPC.Customer
             if (_currentWaitingLine != null)
             {
                 _currentWaitingLine.OnCustomerExited = null;
-                _currentWaitingLine = null;
             }
+            
+            _currentWaitingLine = _firstWaitingLine;
         }
 
         public void Progress()

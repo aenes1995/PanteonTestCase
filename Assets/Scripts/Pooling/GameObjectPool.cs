@@ -1,13 +1,19 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Scripts.Pooling
 {
     public class GameObjectPool
     {
         private readonly PoolInfo _poolInfo;
-        private readonly Stack<GameObject> _availableObjects = new();
+        public readonly Stack<GameObject> AvailableObjects = new();
         private readonly HashSet<GameObject> _usedObjects = new();
+
+        public Action<GameObject> OnNewInstanceCreated;
+        
+        public int InitialSize => _poolInfo.InitialSize;
 
         public GameObjectPool(PoolInfo poolInfo)
         {
@@ -22,27 +28,26 @@ namespace Scripts.Pooling
                 var obj = CreateNewObject();
                 obj.SetActive(false);
                 obj.transform.SetParent(_poolInfo.PoolContainer);
-                _availableObjects.Push(obj);   // ✅ direkt stack’e ekle
+                AvailableObjects.Push(obj);   // ✅ direkt stack’e ekle
             }
         }
-
 
         private GameObject CreateNewObject()
         {
             var obj = Object.Instantiate(_poolInfo.Prefab, _poolInfo.PoolContainer);
             obj.SetActive(false);
+            
+            OnNewInstanceCreated?.Invoke(obj);
+            
             return obj;
         }
-
-        // =========================
-        // ALLOC
-        // =========================
+        
         public GameObject Alloc()
         {
-            GameObject obj = _availableObjects.Count > 0
-                ? _availableObjects.Pop()
+            GameObject obj = AvailableObjects.Count > 0
+                ? AvailableObjects.Pop()
                 : CreateNewObject();
-
+            
             _usedObjects.Add(obj);
             obj.SetActive(true);
 
@@ -74,7 +79,7 @@ namespace Scripts.Pooling
             obj.SetActive(false);
             obj.transform.SetParent(_poolInfo.PoolContainer);
 
-            _availableObjects.Push(obj);
+            AvailableObjects.Push(obj);
         }
     }
 

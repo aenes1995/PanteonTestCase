@@ -30,9 +30,9 @@ namespace Scripts.NPC.Customer
             
             Context.Container_Singleton.TryAddObject(deliveredLuggageTracker);
             
-            // NEED TO BE TESTED
+            // NEEDS TO BE TESTED
             var intializableComponents =
-                GameObject.FindObjectsOfType<MonoBehaviour>().OfType<IInitializableComponent>();
+                GameObject.FindObjectsOfType<MonoBehaviour>(true).OfType<IInitializableComponent>();
             
             foreach (IInitializableComponent component in intializableComponents) {
                 component.Initialize();
@@ -45,20 +45,20 @@ namespace Scripts.NPC.Customer
             WaitingLineProcessor waitingLineProcessor = new WaitingLineProcessor(waitingLineLuggage,
                 globalParams.WaitingLineComponents_Luggage.PlayerDetector);
             
-            WaitingLine_Checkout waitingLineComponentsCheckout =
+            WaitingLine_Checkout waitingLineCheckout =
                 new WaitingLine_Checkout(globalParams.WaitingLineComponents_Checkout, deliveredLuggageTracker, 
                     globalParams.WaitingLineComponents_Checkout.CustomerPlane);
             
-            WaitingLineProcessor waitingLineProcessor_2 = new WaitingLineProcessor(waitingLineComponentsCheckout,
+            WaitingLineProcessor waitingLineProcessor_2 = new WaitingLineProcessor(waitingLineCheckout,
                 globalParams.WaitingLineComponents_Checkout.PlayerDetector);
             
-            waitingLineLuggage.SetNext(waitingLineComponentsCheckout);
+            waitingLineLuggage.SetNext(waitingLineCheckout);
             
 
             CustomerSpawner customerSpawner = new CustomerSpawner(globalParams.SpawnPoint, waitingLineLuggage, 
                 globalParams.StairsPath, globalParams.StairsPath_2, globalParams.CustomerPlane);
             
-            customerSpawner.StartSpawn();
+            customerSpawner.Enable();
         }
     }
 }

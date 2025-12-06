@@ -1,6 +1,7 @@
 using System;
 using DG.Tweening;
 using Scripts.ContextSystem;
+using Scripts.Core;
 using Scripts.Physics;
 using Scripts.Pooling;
 using TMPro;
@@ -8,6 +9,10 @@ using UnityEngine;
 
 namespace Scripts.NPC.Customer
 {
+    public struct OnAllCustomersTransportedArgs
+    {
+    }
+    
     public class CustomerPlane : MonoBehaviour
     {
         [field: SerializeField] public Transform CustomerTarget { get; private set; }
@@ -46,6 +51,8 @@ namespace Scripts.NPC.Customer
         private Sequence _sequence;
         
         public bool IsProcessing { get; private set; }
+
+        private OnAllCustomersTransportedArgs _allCustomersTransportedArgsArgs = new();
         
         private void Awake()
         {
@@ -90,6 +97,7 @@ namespace Scripts.NPC.Customer
                     _sequence.Append(_airplaneTransform.DOMove(_startTransform.position, _duration_2)).OnComplete(() =>
                     {
                         IsProcessing = false;
+                        MessageBus.Publish(_allCustomersTransportedArgsArgs);
                     });
                 }
             }
