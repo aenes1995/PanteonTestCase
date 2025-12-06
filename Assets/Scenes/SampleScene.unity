@@ -923,10 +923,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2294817975268181255, guid: 54ad32e1664703f4d854d80c79a20568, type: 3}
-      propertyPath: <InitialMoney>k__BackingField
-      value: 1000
-      objectReference: {fileID: 0}
     - target: {fileID: 2573909988883203961, guid: 54ad32e1664703f4d854d80c79a20568, type: 3}
       propertyPath: m_Name
       value: Player
