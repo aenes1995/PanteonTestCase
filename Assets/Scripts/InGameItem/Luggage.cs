@@ -1,10 +1,11 @@
 using System.Collections.Generic;
+using Scripts.Pooling;
 using Scripts.Stackable;
 using UnityEngine;
 
 namespace Scripts.InGameItem
 {
-    public class Luggage : MonoBehaviour, IStackableItem
+    public class Luggage : MonoBehaviour, IStackableItem, IPoolObject
     {
         [field: SerializeField] public Transform RootTransform { get; set; }
         [field: SerializeField] public List<Collider> Colliders { get; set; }
@@ -25,6 +26,16 @@ namespace Scripts.InGameItem
             {
                 collider.enabled = false;
             }        
+        }
+
+        public void OnAllocFromPool()
+        {
+            EnableCollision();
+        }
+
+        public void OnDeallocToPool()
+        {
+            DisableCollision();
         }
     }
 }

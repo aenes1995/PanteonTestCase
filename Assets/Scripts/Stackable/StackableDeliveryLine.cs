@@ -3,6 +3,7 @@ using DG.Tweening;
 using Scripts.ContextSystem;
 using Scripts.Core;
 using Scripts.InGameItem;
+using Scripts.Pooling;
 using UnityEngine;
 
 namespace Scripts.Stackable
@@ -39,6 +40,8 @@ namespace Scripts.Stackable
         private DeliveredLuggageTracker _deliveredLuggageTracker;
 
         private WaitForSeconds _routineDelay = new WaitForSeconds(0.4f);
+
+        private GameObjectPool_Luggage _gameObjectPoolLuggage;
         
         public void Initialize()
         {
@@ -48,6 +51,7 @@ namespace Scripts.Stackable
             IsInitialized = true;
 
             Context.Container_Singleton.TryGetObject(out _deliveredLuggageTracker);
+            Context.Container_Singleton.TryGetObject(out _gameObjectPoolLuggage);
         }
         
         private IEnumerator SendRoutine()
@@ -59,7 +63,10 @@ namespace Scripts.Stackable
                 var item = items[i];
 
                 _deliveredLuggageTracker.Increase();
-                item.RootTransform.DOJump(_itemThrowPoint.position, _itemThrowJump, 1, _itemThrowDuration);
+                item.RootTransform.DOJump(_itemThrowPoint.position, _itemThrowJump, 1, _itemThrowDuration).OnComplete(() =>
+                {
+                    _gameObjectPoolLuggage.Dealloc(item.RootTransform.gameObject);
+                });
                 
                 yield return _routineDelay;
             }

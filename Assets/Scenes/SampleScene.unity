@@ -882,6 +882,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _globalParams:
+    PoolParams:
+      LuggagePoolInfo:
+        Prefab: {fileID: 252292595785488903, guid: 90f37ce693c5a1b4d977e8184343c4e3, type: 3}
+        InitialSize: 20
+        PoolContainer: {fileID: 1373340559}
     PlayerParams:
       PlayerComponents: {fileID: 769204759}
       Joystick: {fileID: 1217241187}
@@ -1660,6 +1665,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a47f546fc70ec8428172694e78e4288, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1373340558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1373340559}
+  m_Layer: 0
+  m_Name: PoolContainer_Luggage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1373340559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373340558}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -37.387863, y: 15.634661, z: 23.454084}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1379194216 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8217167692481789988, guid: f8481df470f0d7047b02ca779e8d5aff, type: 3}
@@ -2431,10 +2467,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: StackableDeliveryLine
       objectReference: {fileID: 0}
-    - target: {fileID: 3912150549822468015, guid: 900073e81eae01c46be22d7e2ae41cf4, type: 3}
-      propertyPath: <Capacity>k__BackingField
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8403682029666182215, guid: 900073e81eae01c46be22d7e2ae41cf4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.17
@@ -2958,3 +2990,4 @@ SceneRoots:
   - {fileID: 1872125711}
   - {fileID: 740965639}
   - {fileID: 769204758}
+  - {fileID: 1373340559}

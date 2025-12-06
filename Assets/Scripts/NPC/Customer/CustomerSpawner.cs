@@ -5,6 +5,7 @@ using PathCreation;
 using Scripts.ContextSystem;
 using Scripts.Movement;
 using Scripts.Navigation;
+using Scripts.Pooling;
 using Scripts.Stackable;
 using UnityEngine;
 
@@ -13,7 +14,6 @@ namespace Scripts.NPC.Customer
     public class CustomerSpawner
     {
         private GameObject _customerPrefabRef;
-        private GameObject _luggagePrefabRef;
         private Transform _spawnPoint;
         private WaitingLineBase _firstWaitingLine;
         private PathCreator _stairsPath;
@@ -21,22 +21,26 @@ namespace Scripts.NPC.Customer
         private CustomerPlane _customerPlane;
 
         // TODO: TEST REMOVE LATER
-        private int _limit = 1;
+        private int _limit = 10;
         private int _currentCount;
         //
         
         // TODO: integrate pool
-        public CustomerSpawner(GameObject customerPrefabRef, GameObject luggagePrefabRef, 
+
+        private GameObjectPool_Luggage _gameObjectPoolLuggage;
+        
+        public CustomerSpawner(GameObject customerPrefabRef,  
             Transform spawnPoint, WaitingLineBase fistWaitingLine, 
             PathCreator stairsPath, PathCreator stairsPath_2, CustomerPlane customerPlane)
         {
             _customerPrefabRef = customerPrefabRef;
-            _luggagePrefabRef = luggagePrefabRef;
             _spawnPoint = spawnPoint;
             _firstWaitingLine = fistWaitingLine;
             _stairsPath = stairsPath;
             _stairsPath_2 = stairsPath_2;
             _customerPlane = customerPlane;
+
+            Context.Container_Singleton.TryGetObject(out _gameObjectPoolLuggage);
         }
 
         public void StartSpawn()
@@ -93,9 +97,11 @@ namespace Scripts.NPC.Customer
             }, CustomerFSM.EState.Idle);
             
             customerFsm.Initialize();
-            
-            var luggageGameObj = GameObject.Instantiate(_luggagePrefabRef, customerGameObj.transform.position + Vector3.up, Quaternion.identity);
 
+            var luggageGameObj = _gameObjectPoolLuggage.Alloc();
+            luggageGameObj.transform.position = customerGameObj.transform.position + Vector3.up;
+            luggageGameObj.transform.rotation = Quaternion.identity;
+            
             var stackableItem = luggageGameObj.GetComponent<IStackableItem>();
 
             customerComponents.StackableContainer.TryEnqueue(stackableItem);

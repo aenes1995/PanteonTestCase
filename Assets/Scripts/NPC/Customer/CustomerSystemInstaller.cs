@@ -58,7 +58,7 @@ namespace Scripts.NPC.Customer
             
 
             CustomerSpawner customerSpawner = new CustomerSpawner(globalParams.CustomerPrefabRef,
-                globalParams.LuggagePrefabRef, globalParams.SpawnPoint, waitingLineLuggage, 
+                globalParams.SpawnPoint, waitingLineLuggage, 
                 globalParams.StairsPath, globalParams.StairsPath_2, globalParams.CustomerPlane);
             
             customerSpawner.StartSpawn();
