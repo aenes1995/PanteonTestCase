@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using Scripts.ContextSystem;
 using Scripts.Physics;
 using Scripts.Pooling;
@@ -10,6 +11,14 @@ namespace Scripts.NPC.Customer
     public class CustomerPlane : MonoBehaviour
     {
         [field: SerializeField] public Transform CustomerTarget { get; private set; }
+
+        [SerializeField] private Transform _airplaneTransform;
+        
+        [SerializeField] private Transform _startTransform;
+        [SerializeField] private Transform _endTransform;
+
+        [SerializeField] private float _duration_1 = 1.5f;
+        [SerializeField] private float _duration_2 = 2;
 
         [SerializeField] private int _capacity = 5;
         [SerializeField] private CollisionChecker_Unity _collisionCheckerUnity;
@@ -33,6 +42,10 @@ namespace Scripts.NPC.Customer
                 return _gameObjectPoolCustomer;
             }
         }
+
+        private Sequence _sequence;
+        
+        public bool IsProcessing { get; private set; }
         
         private void Awake()
         {
@@ -42,16 +55,43 @@ namespace Scripts.NPC.Customer
             _collisionChecker.OnTriggerEnter += OnEnter;
         }
 
+        private void UpdateText()
+        {
+            _countText.text = _customerCount + "/" + _capacity;
+        }
+        
         private void OnEnter(Collider obj)
         {
+            if (IsProcessing)
+                return;
+            
             var customerComponents = obj.GetComponent<CustomerComponents>();
 
             if (customerComponents != null)
             {
                 _GameObjectPoolCustomer.Dealloc(customerComponents.gameObject);
                 _customerCount++;
-
-                _countText.text = _customerCount + "/" + _capacity;
+                
+                UpdateText();
+                
+                if (_customerCount >= _capacity)
+                {
+                    IsProcessing = true;
+                    
+                    _customerCount = 0;
+                    
+                    _sequence?.Kill();
+                    _sequence = DOTween.Sequence();
+                    
+                    _sequence.Append(_airplaneTransform.DOMove(_endTransform.position, _duration_1).OnComplete(() =>
+                    {
+                        UpdateText();
+                    }));
+                    _sequence.Append(_airplaneTransform.DOMove(_startTransform.position, _duration_1)).OnComplete(() =>
+                    {
+                        IsProcessing = false;
+                    });
+                }
             }
         }
         

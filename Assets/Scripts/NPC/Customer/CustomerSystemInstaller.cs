@@ -46,7 +46,8 @@ namespace Scripts.NPC.Customer
                 globalParams.WaitingLineComponents_Luggage.PlayerDetector);
             
             WaitingLine_Checkout waitingLineComponentsCheckout =
-                new WaitingLine_Checkout(globalParams.WaitingLineComponents_Checkout, deliveredLuggageTracker);
+                new WaitingLine_Checkout(globalParams.WaitingLineComponents_Checkout, deliveredLuggageTracker, 
+                    globalParams.WaitingLineComponents_Checkout.CustomerPlane);
             
             WaitingLineProcessor waitingLineProcessor_2 = new WaitingLineProcessor(waitingLineComponentsCheckout,
                 globalParams.WaitingLineComponents_Checkout.PlayerDetector);

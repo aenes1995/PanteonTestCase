@@ -6,15 +6,18 @@ namespace Scripts.NPC.Customer
     public class WaitingLine_Checkout : WaitingLineBase
     {
         private DeliveredLuggageTracker _deliveredLuggageTracker { get; }
+
+        private CustomerPlane _customerPlane { get; }
         
-        public WaitingLine_Checkout(WaitingLineComponents waitingLineComponents, DeliveredLuggageTracker deliveredLuggageTracker) : base(waitingLineComponents)
+        public WaitingLine_Checkout(WaitingLineComponents waitingLineComponents, DeliveredLuggageTracker deliveredLuggageTracker, CustomerPlane customerPlane) : base(waitingLineComponents)
         {
             _deliveredLuggageTracker = deliveredLuggageTracker;
+            _customerPlane = customerPlane;
         }
 
         public override bool IsAvailable()
         {
-            return _deliveredLuggageTracker.CurrentCount > 0;
+            return _deliveredLuggageTracker.CurrentCount > 0 && !_customerPlane.IsProcessing;
         }
 
         protected override void OnEnteredHook(int customerInstanceID)

@@ -34,8 +34,11 @@ namespace Scripts.NPC.Customer
 
         public void Reset()
         {
-            _currentWaitingLine.OnCustomerExited = null;
-            _currentWaitingLine = null;
+            if (_currentWaitingLine != null)
+            {
+                _currentWaitingLine.OnCustomerExited = null;
+                _currentWaitingLine = null;
+            }
         }
 
         public void Progress()
