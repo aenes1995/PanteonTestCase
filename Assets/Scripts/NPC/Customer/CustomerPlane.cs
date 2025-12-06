@@ -87,7 +87,7 @@ namespace Scripts.NPC.Customer
                     {
                         UpdateText();
                     }));
-                    _sequence.Append(_airplaneTransform.DOMove(_startTransform.position, _duration_1)).OnComplete(() =>
+                    _sequence.Append(_airplaneTransform.DOMove(_startTransform.position, _duration_2)).OnComplete(() =>
                     {
                         IsProcessing = false;
                     });
