@@ -4,8 +4,8 @@ using Scripts.ContextSystem;
 using Scripts.Core;
 using Scripts.Physics;
 using Scripts.Pooling;
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Scripts.NPC.Customer
 {
@@ -27,7 +27,7 @@ namespace Scripts.NPC.Customer
 
         [SerializeField] private int _capacity = 5;
         [SerializeField] private CollisionChecker_Unity _collisionCheckerUnity;
-        [SerializeField] private TMP_Text _countText;
+        [SerializeField] private Text _countText;
 
         private CollisionChecker _collisionChecker;
 

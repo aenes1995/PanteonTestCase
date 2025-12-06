@@ -1,14 +1,14 @@
 using DG.Tweening;
 using Scripts.Core;
 using Scripts.Player;
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Scripts.UI
 {
     public class MoneyDisplayWidget : MonoBehaviour
     {
-        [SerializeField] private TMP_Text _text;
+        [SerializeField] private Text _text;
 
         [SerializeField] private float _duration = 0.3f;
         

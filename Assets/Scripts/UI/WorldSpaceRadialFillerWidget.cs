@@ -1,6 +1,5 @@
 using System;
 using DG.Tweening;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +8,7 @@ namespace Scripts.UI
     public class WorldSpaceRadialFillerWidget : MonoBehaviour
     {
         [SerializeField] private Image _fillImage;
-        [SerializeField] private TMP_Text _valueText;
+        [SerializeField] private Text _valueText;
         [SerializeField] private float _duration = 0.4f;
         [SerializeField] private Ease _ease = Ease.OutCubic;
         [SerializeField] private string _textFormat = "{0}/{1}";
