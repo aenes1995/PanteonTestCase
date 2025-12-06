@@ -13,7 +13,6 @@ namespace Scripts.NPC.Customer
 {
     public class CustomerSpawner
     {
-        private GameObject _customerPrefabRef;
         private Transform _spawnPoint;
         private WaitingLineBase _firstWaitingLine;
         private PathCreator _stairsPath;
@@ -28,12 +27,11 @@ namespace Scripts.NPC.Customer
         // TODO: integrate pool
 
         private GameObjectPool_Luggage _gameObjectPoolLuggage;
+        private GameObjectPool_Customer _gameObjectPoolCustomer;
         
-        public CustomerSpawner(GameObject customerPrefabRef,  
-            Transform spawnPoint, WaitingLineBase fistWaitingLine, 
+        public CustomerSpawner(Transform spawnPoint, WaitingLineBase fistWaitingLine, 
             PathCreator stairsPath, PathCreator stairsPath_2, CustomerPlane customerPlane)
         {
-            _customerPrefabRef = customerPrefabRef;
             _spawnPoint = spawnPoint;
             _firstWaitingLine = fistWaitingLine;
             _stairsPath = stairsPath;
@@ -41,6 +39,7 @@ namespace Scripts.NPC.Customer
             _customerPlane = customerPlane;
 
             Context.Container_Singleton.TryGetObject(out _gameObjectPoolLuggage);
+            Context.Container_Singleton.TryGetObject(out _gameObjectPoolCustomer);
         }
 
         public void StartSpawn()
@@ -64,8 +63,13 @@ namespace Scripts.NPC.Customer
         
         private WaitingLineProgressTracker SpawnCustomer()
         {
-            var customerGameObj = GameObject.Instantiate(_customerPrefabRef, _spawnPoint.position, Quaternion.identity);
-
+            var customerGameObj = _gameObjectPoolCustomer.Alloc();
+            
+            customerGameObj.transform.position = _spawnPoint.position;
+            customerGameObj.transform.rotation = Quaternion.identity;
+            
+            customerGameObj.transform.SetParent(null);
+            
             int instanceID = customerGameObj.GetInstanceID();
             
             CustomerComponents customerComponents = customerGameObj.GetComponent<CustomerComponents>();
@@ -87,6 +91,8 @@ namespace Scripts.NPC.Customer
             AreaLinkHandler areaLinkHandler = new AreaLinkHandler(customerGameObj.transform, mover, areaLinkDetector);
 
             WaitingLineProgressTracker waitingLineProgressTracker = new WaitingLineProgressTracker(instanceID, _firstWaitingLine);
+
+            Context.Container_InstanceID.TryAddInstance(instanceID, waitingLineProgressTracker);
 
             CustomerFSM customerFsm = new CustomerFSM(new Dictionary<Enum, IFSMState>()
             {

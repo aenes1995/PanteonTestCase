@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3566657956496402137}
   - component: {fileID: 2734029047469239766}
+  - component: {fileID: 4761813047033320261}
   - component: {fileID: 2071479826245574424}
   - component: {fileID: 680576308437431378}
   m_Layer: 6
@@ -52,6 +53,18 @@ MonoBehaviour:
   <Rigidbody>k__BackingField: {fileID: 2071479826245574424}
   <StackableContainer>k__BackingField: {fileID: 5501783651170201829}
   <MoveSpeed>k__BackingField: 5
+--- !u!114 &4761813047033320261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924523581528484673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39085d8790dd419d926785027ed66504, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!54 &2071479826245574424
 Rigidbody:
   m_ObjectHideFlags: 0

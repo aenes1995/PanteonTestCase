@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Scripts.ContextSystem;
 
 namespace Scripts.Pooling
@@ -10,13 +9,16 @@ namespace Scripts.Pooling
         public class GlobalParams
         {
             public PoolInfo LuggagePoolInfo;
+            public PoolInfo CustomerPoolInfo;
         }
 
         public PoolSystemInstaller(GlobalParams globalParams)
         {
             GameObjectPool_Luggage gameObjectPoolLuggage = new GameObjectPool_Luggage(globalParams.LuggagePoolInfo);
+            GameObjectPool_Customer gameObjectPoolCustomer = new GameObjectPool_Customer(globalParams.CustomerPoolInfo);
 
             Context.Container_Singleton.TryAddObject(gameObjectPoolLuggage);
+            Context.Container_Singleton.TryAddObject(gameObjectPoolCustomer);
         }
     }
 }

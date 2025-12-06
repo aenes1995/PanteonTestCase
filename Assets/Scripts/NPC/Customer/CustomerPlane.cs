@@ -1,5 +1,7 @@
 using System;
+using Scripts.ContextSystem;
 using Scripts.Physics;
+using Scripts.Pooling;
 using TMPro;
 using UnityEngine;
 
@@ -16,6 +18,21 @@ namespace Scripts.NPC.Customer
         private CollisionChecker _collisionChecker;
 
         private int _customerCount;
+
+        private GameObjectPool_Customer _gameObjectPoolCustomer;
+
+        private GameObjectPool_Customer _GameObjectPoolCustomer
+        {
+            get
+            {
+                if (_gameObjectPoolCustomer == null)
+                {
+                    Context.Container_Singleton.TryGetObject(out _gameObjectPoolCustomer);
+                }
+
+                return _gameObjectPoolCustomer;
+            }
+        }
         
         private void Awake()
         {
@@ -31,8 +48,7 @@ namespace Scripts.NPC.Customer
 
             if (customerComponents != null)
             {
-                // return to pool - dealloc
-                customerComponents.gameObject.SetActive(false);
+                _GameObjectPoolCustomer.Dealloc(customerComponents.gameObject);
                 _customerCount++;
 
                 _countText.text = _customerCount + "/" + _capacity;

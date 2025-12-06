@@ -775,6 +775,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &742680347
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 742680348}
+  m_Layer: 0
+  m_Name: PoolContainer_Customer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &742680348
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742680347}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -37.387863, y: 15.634661, z: 23.454084}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &769204758
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -887,13 +918,15 @@ MonoBehaviour:
         Prefab: {fileID: 252292595785488903, guid: 90f37ce693c5a1b4d977e8184343c4e3, type: 3}
         InitialSize: 20
         PoolContainer: {fileID: 1373340559}
+      CustomerPoolInfo:
+        Prefab: {fileID: 924523581528484673, guid: 3a30faf3793ed034db277fb8fa3df52a, type: 3}
+        InitialSize: 10
+        PoolContainer: {fileID: 742680348}
     PlayerParams:
       PlayerComponents: {fileID: 769204759}
       Joystick: {fileID: 1217241187}
       MoveSpeed: 10
     CustomerParams:
-      CustomerPrefabRef: {fileID: 924523581528484673, guid: 3a30faf3793ed034db277fb8fa3df52a, type: 3}
-      LuggagePrefabRef: {fileID: 252292595785488903, guid: 90f37ce693c5a1b4d977e8184343c4e3, type: 3}
       WaitingLineComponents_Luggage: {fileID: 1623078723}
       WaitingLineComponents_Checkout: {fileID: 1770609792788954330}
       SpawnPoint: {fileID: 1726674923}
@@ -2991,3 +3024,4 @@ SceneRoots:
   - {fileID: 740965639}
   - {fileID: 769204758}
   - {fileID: 1373340559}
+  - {fileID: 742680348}

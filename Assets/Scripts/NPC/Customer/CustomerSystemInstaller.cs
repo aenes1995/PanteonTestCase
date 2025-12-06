@@ -13,9 +13,6 @@ namespace Scripts.NPC.Customer
         [Serializable]
         public class GlobalParams
         {
-            public GameObject CustomerPrefabRef;
-            public GameObject LuggagePrefabRef;
-
             public WaitingLineComponents WaitingLineComponents_Luggage;
             public WaitingLineComponents_Checkout WaitingLineComponents_Checkout;
             
@@ -57,12 +54,10 @@ namespace Scripts.NPC.Customer
             waitingLineLuggage.SetNext(waitingLineComponentsCheckout);
             
 
-            CustomerSpawner customerSpawner = new CustomerSpawner(globalParams.CustomerPrefabRef,
-                globalParams.SpawnPoint, waitingLineLuggage, 
+            CustomerSpawner customerSpawner = new CustomerSpawner(globalParams.SpawnPoint, waitingLineLuggage, 
                 globalParams.StairsPath, globalParams.StairsPath_2, globalParams.CustomerPlane);
             
             customerSpawner.StartSpawn();
-            
         }
     }
 }
