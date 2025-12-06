@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Scripts.Core;
 using UnityEngine;
 
 namespace Scripts.ContextSystem
@@ -22,6 +23,8 @@ namespace Scripts.ContextSystem
         private void OnDestroy()
         {
             DisposeAll();
+            
+            MessageBus.Clear();
         }
 
         private void Construct()

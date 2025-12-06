@@ -1,12 +1,23 @@
 using System;
+using Scripts.Core;
 
 namespace Scripts.Player
 {
+    public struct OnMoneyUpdatedArgs
+    {
+        public int OldValue;
+        public int NewValue;
+    }
+    
     public class MoneyController
     {
+
+        
         public int CurrentValue { get; private set; }
 
         public Action<int, int> OnUpdated;
+
+        private OnMoneyUpdatedArgs _onMoneyUpdatedArgs = new();
         
         public MoneyController(int initialValue)
         {
@@ -30,6 +41,11 @@ namespace Scripts.Player
             CurrentValue -= value;
 
             OnUpdated?.Invoke(oldValue, CurrentValue);
+
+            _onMoneyUpdatedArgs.OldValue = oldValue;
+            _onMoneyUpdatedArgs.NewValue = CurrentValue;
+            
+            MessageBus.Publish(_onMoneyUpdatedArgs);
             
             return true;
         }
@@ -43,6 +59,11 @@ namespace Scripts.Player
             CurrentValue += value;
             
             OnUpdated?.Invoke(oldValue, CurrentValue);
+            
+            _onMoneyUpdatedArgs.OldValue = oldValue;
+            _onMoneyUpdatedArgs.NewValue = CurrentValue;
+            
+            MessageBus.Publish(_onMoneyUpdatedArgs);
         }
     }
 }

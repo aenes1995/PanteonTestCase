@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Scripts.ContextSystem;
+using Scripts.Core;
 using Scripts.Player;
 using TMPro;
 using UnityEngine;
@@ -11,28 +11,19 @@ namespace Scripts.UI
         [SerializeField] private TMP_Text _text;
 
         [SerializeField] private float _duration = 0.3f;
-
-        private MoneyController _moneyController;
         
         private Tween _moneyTween;
         
-        public void Initialize()
+        public void Initialize(int startValue)
         {
-            Context.Container_Singleton.TryGetObject(out _moneyController);
-
-            // NOTE: it would be better with a message system for unnecessary dependencies.
-            _moneyController.OnUpdated += OnMoneyUpdated;
-            _text.text = "" + _moneyController.CurrentValue;
-        }
-        
-        private void OnDestroy()
-        {
-            _moneyController.OnUpdated -= OnMoneyUpdated;
+            MessageBus.Subscribe<OnMoneyUpdatedArgs>(OnMoneyUpdated);
+            
+            _text.text = "" + startValue;
         }
 
-        private void OnMoneyUpdated(int oldValue, int newValue)
+        private void OnMoneyUpdated(OnMoneyUpdatedArgs args)
         {
-            int currentValue = oldValue;
+            int currentValue = args.OldValue;
 
             _moneyTween = DOTween.To(
                 () => currentValue,
@@ -41,9 +32,14 @@ namespace Scripts.UI
                     currentValue = x;
                     _text.text = currentValue.ToString();
                 },
-                newValue,
+                args.NewValue,
                 _duration
             ).SetEase(Ease.OutCubic);
+        }
+        
+        private void OnDestroy()
+        {
+            MessageBus.Unsubscribe<OnMoneyUpdatedArgs>(OnMoneyUpdated);
         }
     }
 }
