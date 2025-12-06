@@ -22,6 +22,8 @@ namespace Scripts.NPC.Customer
             public PathCreator StairsPath_2;
 
             public CustomerPlane CustomerPlane;
+
+            public int CustomerBatchCount = 5;
         }
 
         public CustomerSystemInstaller(GlobalParams globalParams)
@@ -56,7 +58,7 @@ namespace Scripts.NPC.Customer
             
 
             CustomerSpawner customerSpawner = new CustomerSpawner(globalParams.SpawnPoint, waitingLineLuggage, 
-                globalParams.StairsPath, globalParams.StairsPath_2, globalParams.CustomerPlane);
+                globalParams.StairsPath, globalParams.StairsPath_2, globalParams.CustomerPlane, globalParams.CustomerBatchCount);
             
             customerSpawner.Enable();
         }

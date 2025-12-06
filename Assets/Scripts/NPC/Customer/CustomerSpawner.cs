@@ -20,7 +20,7 @@ namespace Scripts.NPC.Customer
         private PathCreator _stairsPath_2;
         private CustomerPlane _customerPlane;
 
-        private int _batchCount = 1;
+        private int _batchCount = 5;
         private int _currentCount;
 
         private float _spawnDelay = 0.5f;
@@ -30,13 +30,14 @@ namespace Scripts.NPC.Customer
         private GameObjectPool_Customer _gameObjectPoolCustomer;
         
         public CustomerSpawner(Transform spawnPoint, WaitingLineBase fistWaitingLine, 
-            PathCreator stairsPath, PathCreator stairsPath_2, CustomerPlane customerPlane)
+            PathCreator stairsPath, PathCreator stairsPath_2, CustomerPlane customerPlane, int batchCount)
         {
             _spawnPoint = spawnPoint;
             _firstWaitingLine = fistWaitingLine;
             _stairsPath = stairsPath;
             _stairsPath_2 = stairsPath_2;
             _customerPlane = customerPlane;
+            _batchCount = batchCount;
 
             Context.Container_Singleton.TryGetObject(out _gameObjectPoolLuggage);
             Context.Container_Singleton.TryGetObject(out _gameObjectPoolCustomer);
