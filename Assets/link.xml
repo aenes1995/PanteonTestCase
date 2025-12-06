@@ -1,0 +1,9 @@
+<linker>
+  <assembly fullname="UnityEngine">
+    <type fullname="UnityEngine.Physics" preserve="none"/>
+    <type fullname="UnityEngine.Physics2D" preserve="none"/>
+    <type fullname="UnityEngine.AIModule" preserve="none"/>
+    <type fullname="UnityEngine.AnimationModule" preserve="none"/>
+    <type fullname="UnityEngine.AudioModule" preserve="none"/>
+  </assembly>
+</linker>
