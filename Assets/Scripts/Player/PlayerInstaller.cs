@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Scripts.Collectable;
 using Scripts.ContextSystem;
 using Scripts.Movement;
 using Scripts.Navigation;
@@ -45,6 +47,14 @@ namespace Scripts.Player
             StackableContainerTracker_HoldAnimation stackableTracker =
                 new StackableContainerTracker_HoldAnimation(globalParams.PlayerComponents.StackableContainer,
                     globalParams.PlayerComponents.Animator);
+
+            Dictionary<ECollectableItemType, CollectableHandlerBase> collectableHandlers = new()
+            {
+                { ECollectableItemType.Money , new CollectableHandler_Money(moneyController, globalParams.PlayerComponents.transform)}
+            };
+            
+            CollectableController collectableDetector = new CollectableController(collectableHandlers, 
+                globalParams.PlayerComponents.CollectableDetector);
 
             PlayerInfo playerInfo = new PlayerInfo()
             {

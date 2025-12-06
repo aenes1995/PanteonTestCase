@@ -1,7 +1,7 @@
-namespace Collectable
+namespace Scripts.Collectable
 {
-    public class CollectableHandlerBase
+    public abstract class CollectableHandlerBase
     {
-        
+        public abstract void Collect(ICollectableItem collectableItem);
     }
 }

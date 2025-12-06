@@ -110,7 +110,7 @@ namespace Scripts.NPC.Customer
             
             var stackableItem = luggageGameObj.GetComponent<IStackableItem>();
 
-            customerComponents.StackableContainer.TryEnqueue(stackableItem);
+            customerComponents.StackableContainer.TryAdd(stackableItem);
 
             StackableContainerTracker_HoldAnimation stackableTracker =
                 new StackableContainerTracker_HoldAnimation(customerComponents.StackableContainer,

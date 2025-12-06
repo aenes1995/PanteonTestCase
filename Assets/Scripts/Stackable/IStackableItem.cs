@@ -10,5 +10,6 @@ namespace Scripts.Stackable
 
         void EnableCollision();
         void DisableCollision();
+        StackableContainer OwnerStackableContainer { get; set; }
     }
 }

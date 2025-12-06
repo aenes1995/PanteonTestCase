@@ -35,7 +35,7 @@ namespace Scripts.Stackable
         {
             _isProcessing = true;
             
-            _stackableContainer.TryEnqueue(stackableItem, () =>
+            _stackableContainer.TryAdd(stackableItem, () =>
             {
                 _isProcessing = false;
             });

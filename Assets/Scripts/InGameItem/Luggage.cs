@@ -12,6 +12,9 @@ namespace Scripts.InGameItem
         [field: SerializeField] public EStackableItemType StackableItemType { get; set; }
         [field: SerializeField] public float Size { get; set; } = 0.4f;
         
+        public StackableContainer OwnerStackableContainer { get; set; }
+
+        
         public void EnableCollision()
         {
             foreach (var collider in Colliders)
@@ -27,7 +30,7 @@ namespace Scripts.InGameItem
                 collider.enabled = false;
             }        
         }
-
+        
         public void OnAllocFromPool()
         {
             EnableCollision();

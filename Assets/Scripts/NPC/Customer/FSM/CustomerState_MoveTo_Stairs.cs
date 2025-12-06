@@ -45,11 +45,11 @@ namespace Scripts.NPC.Customer
         {
             var playerStackableContainer = _playerInfo.PlayerComponents.StackableContainer;
             
-            bool canDequeue = _stackableContainer.TryDequeue(out var stackableItem);
+            bool canDequeue = _stackableContainer.TryRemove(out var stackableItem);
 
             if (canDequeue)
             {
-                playerStackableContainer.TryEnqueue(stackableItem);
+                playerStackableContainer.TryAdd(stackableItem);
             }
 
             _areaLinkHandler.OnAreaLinkCompleted += onAreaLinkCompleted;

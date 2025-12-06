@@ -19,6 +19,8 @@ namespace Scripts.Stackable
         [SerializeField] private float _itemMoveDuration = 0.2f;
         [SerializeField] private float _updatePositionDuration = 0.1f;
         [SerializeField] private float _jumpAmount = 2;
+
+        [SerializeField] private bool _disableItemColliders = true;
         
         public bool IsFull => _stackableItems.Count >= Capacity;
         public bool IsEmpty => _stackableItems.Count == 0;
@@ -31,7 +33,7 @@ namespace Scripts.Stackable
 
         private Sequence _allStackableSequence;
 
-        public bool TryEnqueue(IStackableItem item, Action onCompletedCallback = null)
+        public bool TryAdd(IStackableItem item, Action onCompletedCallback = null)
         {
             if (IsFull)
                 return false;
@@ -41,9 +43,11 @@ namespace Scripts.Stackable
             
             var targetPos = _startPoint.localPosition + (Vector3.up * (item.Size * _stackableItems.Count));
 
-            item.DisableCollision();
-            _stackableItems.Add(item);
+            if(_disableItemColliders)
+                item.DisableCollision();
             
+            _stackableItems.Add(item);
+            item.OwnerStackableContainer = this;
             
             item.RootTransform.SetParent(_containerTransform);
             
@@ -63,7 +67,7 @@ namespace Scripts.Stackable
             return true;
         }
 
-        public bool TryDequeue(out IStackableItem stackableItem)
+        public bool TryRemove(out IStackableItem stackableItem)
         {
             stackableItem = default;
             
@@ -71,7 +75,8 @@ namespace Scripts.Stackable
                 return false;
 
             stackableItem = _stackableItems[^1];
-            
+
+            stackableItem.OwnerStackableContainer = null;
             _stackableItems.RemoveAt(_stackableItems.Count - 1);
             
             stackableItem.EnableCollision();
@@ -92,7 +97,7 @@ namespace Scripts.Stackable
             }
         }
         
-        public bool TryDequeueFirst(out IStackableItem stackableItem)
+        public bool TryRemoveFirst(out IStackableItem stackableItem)
         {
             stackableItem = default;
 
@@ -101,6 +106,26 @@ namespace Scripts.Stackable
 
             stackableItem = _stackableItems[0];
             _stackableItems.RemoveAt(0);
+            
+            stackableItem.EnableCollision();
+            stackableItem.RootTransform.SetParent(null);
+
+            UpdateAllStackablePositions();
+            
+            return true;
+        }
+
+        public bool TryRemoveThis(IStackableItem stackableItem)
+        {
+            if (IsEmpty)
+                return false;
+
+            int index = _stackableItems.IndexOf(stackableItem);
+
+            if (index == -1)
+                return false;
+            
+            _stackableItems.RemoveAt(index);
             
             stackableItem.EnableCollision();
             stackableItem.RootTransform.SetParent(null);

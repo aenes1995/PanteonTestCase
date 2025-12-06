@@ -43,7 +43,7 @@ namespace Scripts.Stackable
             
             _sequence.Append(_launcherTransform.DOMove(_launcherTopPoint.position, _launchDuration).OnComplete(() =>
             {
-                _deliveryLine.StackableContainer.TryEnqueue(stackableItem);
+                _deliveryLine.StackableContainer.TryAdd(stackableItem);
             }));
             
             _sequence.Append(_launcherTransform.DOMove(_launcherBottomPoint.position, _unlaunchDuration));
@@ -81,7 +81,7 @@ namespace Scripts.Stackable
             
             _isProcessing = true;
             
-            bool canDequeue = _stackableContainer.TryDequeueFirst(out var stackableItem);
+            bool canDequeue = _stackableContainer.TryRemoveFirst(out var stackableItem);
 
             if (!canDequeue)
             {

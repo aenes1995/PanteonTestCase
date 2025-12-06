@@ -44,7 +44,7 @@ namespace Scripts.Stackable
 
         private void Collect(IStackableItem stackableItem)
         {
-            bool canEnqueue = _targetContainer.TryEnqueue(stackableItem, () =>
+            bool canEnqueue = _targetContainer.TryAdd(stackableItem, () =>
             {
                 _isProcessing = false;
             });
@@ -68,7 +68,7 @@ namespace Scripts.Stackable
 
             _isProcessing = true;
             
-            bool canRemove = _otherStackableContainer.TryDequeue(out var stackableItem);
+            bool canRemove = _otherStackableContainer.TryRemove(out var stackableItem);
 
             if (!canRemove)
             {
