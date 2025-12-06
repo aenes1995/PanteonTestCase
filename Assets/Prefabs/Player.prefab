@@ -139,7 +139,7 @@ MonoBehaviour:
   <Particle_MoneyFlow>k__BackingField: {fileID: 1790402708343768364}
   <UnlockableDetector>k__BackingField: {fileID: 8043810118904969971}
   <CollectableDetector>k__BackingField: {fileID: 2392097614836755777}
-  <InitialMoney>k__BackingField: 100
+  <InitialMoney>k__BackingField: 50
 --- !u!54 &1343690507524435113
 Rigidbody:
   m_ObjectHideFlags: 0
