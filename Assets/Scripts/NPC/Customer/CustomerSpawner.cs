@@ -23,7 +23,7 @@ namespace Scripts.NPC.Customer
         private int _batchCount = 5;
         private int _currentCount;
 
-        private float _spawnDelay = 0.5f;
+        private float _spawnDelay = 1f;
         private float _currentDuration;
 
         private GameObjectPool_Luggage _gameObjectPoolLuggage;
