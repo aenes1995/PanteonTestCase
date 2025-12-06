@@ -55,15 +55,15 @@ namespace Scripts.NPC.Customer
         
         public void OnAllocFromPool()
         {
-            
+            _WaitingLineProgressTracker.Reset();
         }
 
         public void OnDeallocToPool()
         {
-            _Mover.Stop();
-            _CustomerFsm.SwitchState(CustomerFSM.EState.Idle);
             _WaitingLineProgressTracker.Disable();
             _WaitingLineProgressTracker.Reset();
+            _Mover.Stop();
+            _CustomerFsm.SwitchState(CustomerFSM.EState.Idle);
         }
     }
 }

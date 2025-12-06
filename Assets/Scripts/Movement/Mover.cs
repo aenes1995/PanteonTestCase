@@ -8,6 +8,7 @@ namespace Scripts.Movement
     public class Mover : ContextScript
     {
         public Transform RootTransform { get; }
+        public Animator Animator { get; }
         private MovementController _movementController { get; }
 
         private Vector3 _targetPos;
@@ -22,14 +23,14 @@ namespace Scripts.Movement
         private const float TARGET_EPSILON = 0.1f;
         public bool IsMoving => _hasTarget || _isPathMode;
 
-        public Mover(MovementController movementController, Transform rootTransform)
+        public Mover(MovementController movementController, Animator animator, Transform rootTransform)
             : base(true)
         {
             _movementController = movementController;
             RootTransform = rootTransform;
+            Animator = animator;
         }
 
-        // ✅ TEK NOKTAYA YÜRÜME
         public void MoveTo(Vector3 targetPos, Action onCompleted = null)
         {
             _targetPos = targetPos;
@@ -38,7 +39,6 @@ namespace Scripts.Movement
             _onCompletedCallback = onCompleted;
         }
 
-        // ✅ PATH BOYUNCA YÜRÜME
         public void MoveTo(VertexPath path, Action onCompleted = null)
         {
             if (path == null || path.NumPoints < 2)
@@ -53,7 +53,6 @@ namespace Scripts.Movement
             _targetPos = _path.GetPoint(0);
         }
 
-        // ✅ CONTEXT SYSTEM / UPDATE LOOP’TAN ÇAĞIR
         public override void Update()
         {
             if (!_hasTarget && !_isPathMode)
@@ -80,7 +79,6 @@ namespace Scripts.Movement
             _movementController.Move(input);
         }
 
-        // ✅ PATH'TE BİR SONRAKİ NOKTAYA GEÇ
         private void AdvancePath()
         {
             _currentPathIndex++;
@@ -94,9 +92,9 @@ namespace Scripts.Movement
             _targetPos = _path.GetPoint(_currentPathIndex);
         }
 
-        // ✅ HAREKETİ KES + CALLBACK
         public void Stop()
         {
+            _onCompletedCallback = null;
             ClearMovement();
         }
 

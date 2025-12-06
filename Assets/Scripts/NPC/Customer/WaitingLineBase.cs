@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using Scripts.Animation;
 using Scripts.ContextSystem;
 using Scripts.Movement;
 using UnityEngine;
@@ -67,30 +68,37 @@ namespace Scripts.NPC.Customer
             return pos;
         }
 
+        private void UpdateCustomer(HashSet<int> processedCustomers, Mover mover, int instanceID, int count)
+        {
+            var pos = GetLinePosition(count);
+            
+            mover.Animator.SetBool(AnimatorParams.IS_MOVING, true);
+            mover.RootTransform.DOMove(pos, 5).OnComplete(() =>
+            {
+                mover.Animator.SetBool(AnimatorParams.IS_MOVING, false);
+            }).SetSpeedBased(true);
+
+            processedCustomers.Add(instanceID);
+        }
+        
+        // TODO: refactor later
         private void UpdateAllPositions(int dequeuedInstanceID = -1)
         {
             int count = 0;
-            
-            foreach (var keyValuePair in _cachedMovers)
+
+            HashSet<int> processedCustomers = new(); 
+
+            foreach (var instanceID in _customers)
             {
-                int instanceID = keyValuePair.Key;
+                if (processedCustomers.Contains(instanceID))
+                    return;
                 
-                if(instanceID == dequeuedInstanceID)
+                bool canGetMover = _cachedMovers.TryGetValue(instanceID, out var mover);
+
+                if (!canGetMover)
                     continue;
 
-                var mover = keyValuePair.Value;
-                var pos = GetLinePosition(count);
-                
-                bool hasCallback = _onEnqueuedCallbacks.TryGetValue(instanceID, out var callback);
-
-                if (hasCallback)
-                {
-                    mover.MoveTo(pos, callback);
-                }
-                else
-                {
-                    mover.MoveTo(pos);
-                }
+                UpdateCustomer(processedCustomers, mover, instanceID, count);
             
                 count++;
             }
@@ -150,9 +158,9 @@ namespace Scripts.NPC.Customer
             if (_customers.Contains(customerInstanceID) || _customersToEnqueue.Contains(customerInstanceID))
                 return false;
 
+            Context.Container_InstanceID.TryGetInstance(customerInstanceID, out Mover mover);
             _customersToEnqueue.Add(customerInstanceID);
 
-            Context.Container_InstanceID.TryGetInstance(customerInstanceID, out Mover mover);
             _cachedMovers[customerInstanceID] = mover;
 
             int index = (_customersToEnqueue.Count - 1) + (_customers.Count);

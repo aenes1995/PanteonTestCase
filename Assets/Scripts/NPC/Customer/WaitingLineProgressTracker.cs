@@ -34,11 +34,9 @@ namespace Scripts.NPC.Customer
 
         public void Reset()
         {
-            if (_currentWaitingLine != null)
-            {
-                _currentWaitingLine.OnCustomerExited = null;
-            }
-            
+            _isProgressing = false;
+            _isWaitingForEnqueue = false;
+
             _currentWaitingLine = _firstWaitingLine;
         }
 
@@ -46,13 +44,13 @@ namespace Scripts.NPC.Customer
         {
             if (_isProgressing)
                 return;
-
-            _isProgressing = true;
-
+            
             if (_currentWaitingLine == null)
             {
                 return;
             }
+            
+            _isProgressing = true;
             
             bool canEnqueue = _currentWaitingLine.TryEnqueue(_selfInstanceID, OnProgressedHook);
 
@@ -64,7 +62,8 @@ namespace Scripts.NPC.Customer
 
         private void OnProgressedHook()
         {
-            _currentWaitingLine = _currentWaitingLine.Next;
+            if(_currentWaitingLine != null)
+                _currentWaitingLine = _currentWaitingLine.Next;
 
             _isProgressing = false;
             OnProgressed?.Invoke();

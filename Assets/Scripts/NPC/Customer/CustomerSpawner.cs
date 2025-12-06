@@ -67,6 +67,7 @@ namespace Scripts.NPC.Customer
         private void OnNewInstanceCreatedCustomer(GameObject obj)
         {
             CreateCustomer(obj);
+            Debug.Log("CUSTOMER INSTANCE CREATED");
         }
 
         private void OnAllCustomersTransported(OnAllCustomersTransportedArgs args)
@@ -119,7 +120,7 @@ namespace Scripts.NPC.Customer
 
             AreaLinkDetector areaLinkDetector = new AreaLinkDetector(customerGameObj.transform);
 
-            Mover mover = new Mover(movementController, customerGameObj.transform);
+            Mover mover = new Mover(movementController, customerComponents.Animator, customerGameObj.transform);
             AreaLinkHandler areaLinkHandler = new AreaLinkHandler(customerGameObj.transform, mover, areaLinkDetector);
 
             WaitingLineProgressTracker waitingLineProgressTracker = new WaitingLineProgressTracker(instanceID, _firstWaitingLine);
