@@ -4,8 +4,16 @@ namespace Scripts.NPC.Customer
 {
     public class WaitingLine_Luggage : WaitingLineBase
     {
+        private WaitingLineComponents_Luggage _castedComponents;  
+        
         public WaitingLine_Luggage(WaitingLineComponents waitingLineComponents) : base(waitingLineComponents)
         {
+            _castedComponents = waitingLineComponents as WaitingLineComponents_Luggage;
+        }
+
+        public override bool IsAvailable()
+        {
+            return _castedComponents.AreaStatus_Part2.IsEnabled;
         }
 
         protected override void OnExitedHook(int customerInstanceID)

@@ -154,7 +154,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1716385563391783913}
-  - component: {fileID: 2510684690624753553}
+  - component: {fileID: 5211240551073201126}
   m_Layer: 0
   m_Name: WaitingLine_Luggage
   m_TagString: Untagged
@@ -181,7 +181,7 @@ Transform:
   - {fileID: 8309295795371448747}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2510684690624753553
+--- !u!114 &5211240551073201126
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -190,7 +190,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 9071550546055711987}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cff1f049a510431abb4095473d025dbe, type: 3}
+  m_Script: {fileID: 11500000, guid: 2935f36c29b84bb785ef6b2ce1c2e22c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   <ExitPoint>k__BackingField: {fileID: 6043650958001906674}
@@ -198,6 +198,7 @@ MonoBehaviour:
   <Offset>k__BackingField: 3
   <Capacity>k__BackingField: 5
   <PlayerDetector>k__BackingField: {fileID: 7994601001695743193}
+  <AreaStatus_Part2>k__BackingField: {fileID: 0}
 --- !u!1001 &2819686954761894513
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -13,7 +13,7 @@ namespace Scripts.NPC.Customer
         [Serializable]
         public class GlobalParams
         {
-            public WaitingLineComponents WaitingLineComponents_Luggage;
+            public WaitingLineComponents_Luggage WaitingLineComponents_Luggage;
             public WaitingLineComponents_Checkout WaitingLineComponents_Checkout;
             
             public Transform SpawnPoint;
