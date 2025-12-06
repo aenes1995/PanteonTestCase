@@ -1,4 +1,5 @@
 using Scripts.Stackable;
+using Scripts.UnlockableSystem;
 using UnityEngine;
 
 namespace Scripts.Player
@@ -11,6 +12,8 @@ namespace Scripts.Player
         
         [field: SerializeField] public ParticleSystem Particle_MoneyFlow { get; private set; }
 
+        [field: SerializeField] public UnlockableDetector UnlockableDetector { get; private set; }
+        
         [field: SerializeField] public int InitialMoney { get; private set; } = 100;
     }
 }

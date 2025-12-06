@@ -4,8 +4,7 @@ using Scripts.Movement;
 using Scripts.Navigation;
 using Scripts.Player.Input;
 using Scripts.Stackable;
-using Scripts.UI;
-using UnityEngine;
+using Scripts.UnlockableSystem;
 
 namespace Scripts.Player
 {
@@ -26,7 +25,13 @@ namespace Scripts.Player
             MoneyController moneyController = new MoneyController(globalParams.PlayerComponents.InitialMoney);
             Context.Container_Singleton.TryAddObject(moneyController);
 
-            PlayerMoneyEmitter playerMoneyEmitter = new PlayerMoneyEmitter(globalParams.PlayerComponents.Particle_MoneyFlow, moneyController);
+            UnlockableController unlockableController =
+                new UnlockableController(moneyController, globalParams.PlayerComponents.UnlockableDetector);
+
+            UnlockableControllerTracker_EmitMoney unlockableControllerTrackerEmitMoney =
+                new UnlockableControllerTracker_EmitMoney(globalParams.PlayerComponents.Particle_MoneyFlow, unlockableController);
+            
+            Context.Container_Singleton.TryAddObject(unlockableController);
             
             MovementController movementController = new MovementController(globalParams.PlayerComponents.transform,
                 globalParams.PlayerComponents.Animator, globalParams.PlayerComponents.Rigidbody, globalParams.MoveSpeed);
